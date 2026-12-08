@@ -50,9 +50,9 @@ button{font:inherit;color:inherit}
 .nav a[aria-current]{background:none}.nav a[aria-current]:hover{background:none}
 .nav .th{width:22px;height:22px;border-radius:6px;background:var(--alu) center/cover;flex:none}
 .nav .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease),opacity .3s var(--ease);opacity:0}
-.nav .sub>div{overflow:hidden;display:flex;flex-direction:column;margin:2px 0 0 40px;border-left:1px solid var(--line)}
+.nav .sub>div{overflow:hidden;display:flex;flex-direction:column;margin:0 0 0 40px;border-left:1px solid var(--line);transition:margin .42s var(--ease)}
 .nav li.on .sub{grid-template-rows:1fr;opacity:1}
-.nav li.on .sub>div{margin-bottom:6px}
+.nav li.on .sub>div{margin-top:2px;margin-bottom:6px}
 .nav .sub a{font-size:13.5px;color:var(--mute);min-height:30px;padding:4px 10px;border-radius:0}
 .nav .sub a:hover{color:var(--ink);background:none}
 .side .foot{margin-top:auto;color:var(--mute);font-size:13px;padding:0 8px}
@@ -134,20 +134,20 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
 <div class="sec" id="intro-idea">
   <p class="idea">The colon in co: is a connector. <span>Two contacts, one snap.</span></p>
 </div>
-<div class="sec" id="intro-principles">
-  <div class="hd"><h2>Principles</h2><p>Three rules sit above every other page. When a decision is unclear, come back here.</p></div>
+<div class="sec v-stack" id="intro-principles">
+  <div class="hd"><span class="ix m">01.1</span><h2>Principles</h2><p>Three rules sit above every other page. When a decision is unclear, come back here.</p></div>
   <div class="grid g3 pr">
     <div class="tile"><img src="assets/coact.webp" alt="" style="width:62%;align-self:flex-end"><div><h3>Show the hardware</h3><p>The module is the hero. Real renders at hero size, never a stand-in or a thumbnail.</p></div></div>
     <div class="tile"><div style="font-size:120px;line-height:1"><span class="jt"></span></div><div><h3>One joint, one colour</h3><p>Violet only marks a joint or an anodised part. Nothing else on the page gets it.</p></div></div>
     <div class="tile" style="background:linear-gradient(160deg,#E9EAEC,#C9CCCF)"><div class="m" style="font-size:13px;color:#55585d">#D7D9DB</div><div><h3>Light metal, not glow</h3><p>Pages sit on aluminium and white. Depth comes from the renders, not from neon on black.</p></div></div>
   </div>
 </div>
-<div class="sec" id="intro-family">
-  <div class="hd"><h2>The family</h2><p>Four module lines that compose into one robot on one bus. Names are always lowercase, joined by the colon.</p></div>
+<div class="sec v-split" id="intro-family">
+  <div class="hd"><span class="ix m">01.2</span><h2>The family</h2><p>Four module lines that compose into one robot on one bus. Names are always lowercase, joined by the colon.</p></div>
   <div class="grid g4 fam" id="famGrid"></div>
 </div>
-<div class="sec" id="intro-change">
-  <div class="hd"><h2>What changes</h2><p>We keep the logo, the team photography and the product renders. We change the ground, the colour logic and the type.</p></div>
+<div class="sec v-split" id="intro-change">
+  <div class="hd"><span class="ix m">01.3</span><h2>What changes</h2><p>We keep the logo, the team photography and the product renders. We change the ground, the colour logic and the type.</p></div>
   <div class="ba">
     <figure style="margin:0"><img src="assets/now_hero.webp" alt="The coprod.co homepage today: near-black page, pixel robot, yellow banner, violet button"><figcaption class="cap" style="margin-top:8px">coprod.co today</figcaption></figure>
     <div class="rows">
@@ -203,8 +203,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
   <div class="bt"><span class="n m">02</span><p>The symbol is already machined into every module. We keep the logo exactly as drawn and build the system around its colon.</p><h1>Logo</h1></div>
   <div class="bm" style="background:#181818"><img class="ct" src="assets/imu.webp" alt=""></div>
 </div>
-<div class="sec" id="logo-construction">
-  <div class="hd"><h2>Construction</h2><p>The lockup is the existing symbol beside the CO:PROD wordmark. One unit measures everything: c, the side of a single colon square.</p><p>Switch the layers on and off to see how it is drawn.</p></div>
+<div class="sec v-stack" id="logo-construction">
+  <div class="hd"><span class="ix m">02.1</span><h2>Construction</h2><p>The lockup is the existing symbol beside the CO:PROD wordmark. One unit measures everything: c, the side of a single colon square.</p><p>Switch the layers on and off to see how it is drawn.</p></div>
   <div class="demo">
     <div class="pill" role="group" aria-label="Construction layers" style="margin-bottom:12px">
       <button aria-pressed="true" data-ly="geo">Geometry</button><button aria-pressed="false" data-ly="grid">Grid</button><button aria-pressed="false" data-ly="clear">Clearspace</button>
@@ -212,8 +212,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     <div class="cons" id="cons"></div>
   </div>
 </div>
-<div class="sec" id="logo-logos">
-  <div class="hd"><h2>Logos</h2><p>The lockup is the primary logo. Use the symbol alone where the name is already close by: hardware, app icons, avatars. Use the wordmark alone only in tight horizontal spaces.</p><p>Click any logo to copy it as SVG.</p></div>
+<div class="sec v-split" id="logo-logos">
+  <div class="hd"><span class="ix m">02.2</span><h2>Logos</h2><p>The lockup is the primary logo. Use the symbol alone where the name is already close by: hardware, app icons, avatars. Use the wordmark alone only in tight horizontal spaces.</p><p>Click any logo to copy it as SVG.</p></div>
   <div class="pill" role="group" aria-label="Logo ground" style="margin-bottom:12px"><button aria-pressed="true" data-lg="alu">Aluminium</button><button aria-pressed="false" data-lg="gr">Graphite</button></div>
   <div class="grid lg" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
     <button class="tile" data-copy="lockup" style="grid-column:1/-1;min-height:300px"><span data-logo="lockup" style="width:58%;display:block"></span><span class="cap">Lockup · primary</span><span class="cp m">Copy SVG</span></button>
@@ -221,8 +221,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     <button class="tile" data-copy="wordmark"><span data-logo="wordmark" style="width:70%;display:block"></span><span class="cap">Wordmark</span><span class="cp m">Copy SVG</span></button>
   </div>
 </div>
-<div class="sec" id="logo-playground">
-  <div class="hd"><h2>Playground</h2><p>Try the logo on any ground or drop in your own photo. It switches between graphite and white by itself, the same way it should in real layouts.</p></div>
+<div class="sec v-center" id="logo-playground">
+  <div class="hd"><span class="ix m">02.3</span><h2>Playground</h2><p>Try the logo on any ground or drop in your own photo. It switches between graphite and white by itself, the same way it should in real layouts.</p></div>
   <div class="pg">
     <div class="stage" id="stage"></div>
     <div class="ctl">
@@ -233,19 +233,19 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     </div>
   </div>
 </div>
-<div class="sec" id="logo-size">
-  <div class="hd"><h2>Clearspace and size</h2><p>Keep 3c of empty space on every side of the lockup, and 2c around the symbol. The lockup holds down to 96 px wide on screen and 24 mm in print. Below that, use the symbol, which reads at 16 px.</p></div>
+<div class="sec v-side" id="logo-size">
+  <div class="hd"><span class="ix m">02.4</span><h2>Clearspace and size</h2><p>Keep 3c of empty space on every side of the lockup, and 2c around the symbol. The lockup holds down to 96 px wide on screen and 24 mm in print. Below that, use the symbol, which reads at 16 px.</p></div>
   <div class="grid g2">
     <div class="demo" style="background:var(--wh)"><div class="ms" id="msL"></div><div class="cap" style="margin-top:14px">Lockup sizes</div></div>
     <div class="demo" style="background:var(--wh)"><div class="ms" id="msS"></div><div class="cap" style="margin-top:14px">Symbol sizes, last one seen from 5 m</div></div>
   </div>
 </div>
-<div class="sec" id="logo-colours">
-  <div class="hd"><h2>Logo colours</h2><p>Graphite on aluminium and white. White on graphite, violet and photography. The logo is always one solid colour, colon included.</p></div>
+<div class="sec v-stack" id="logo-colours">
+  <div class="hd"><span class="ix m">02.5</span><h2>Logo colours</h2><p>Graphite on aluminium and white. White on graphite, violet and photography. The logo is always one solid colour, colon included.</p></div>
   <div class="cl" id="cl"></div>
 </div>
-<div class="sec" id="logo-misuse">
-  <div class="hd"><h2>Misuse</h2><p>Keep the logo exactly as drawn. No stretching, rotating, outlines, recoloured parts or effects, and no return to the old glow on black.</p></div>
+<div class="sec v-split" id="logo-misuse">
+  <div class="hd"><span class="ix m">02.6</span><h2>Misuse</h2><p>Keep the logo exactly as drawn. No stretching, rotating, outlines, recoloured parts or effects, and no return to the old glow on black.</p></div>
   <div class="grid g4 mis" id="mis"></div>
 </div>
 </section>
@@ -281,15 +281,15 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
   <div class="bt"><span class="n m">03</span><p>Two contacts, one snap. The colon from the wordmark leaves the logo and becomes the one graphic device of the brand.</p><h1>The joint</h1></div>
   <div class="bm" style="background:url(assets/pogo.webp) center 42%/cover"></div>
 </div>
-<div class="sec" id="joint-anatomy">
-  <div class="hd"><h2>Anatomy</h2><p>The joint is the wordmark's colon, unchanged: two squares of side c, corners rounded to 22%, set 2c apart. It is never redrawn as dots, lines or arrows.</p></div>
+<div class="sec v-side" id="joint-anatomy">
+  <div class="hd"><span class="ix m">03.1</span><h2>Anatomy</h2><p>The joint is the wordmark's colon, unchanged: two squares of side c, corners rounded to 22%, set 2c apart. It is never redrawn as dots, lines or arrows.</p></div>
   <div class="anat">
     <figure class="fg"><div class="tile" id="jtDraw"></div><figcaption>The colon from the wordmark, measured</figcaption></figure>
     <figure class="fg"><div class="tile" style="background:var(--alu)"><img src="assets/brick.webp" alt="A 1 by 2 building brick seen from above, its two studs reading as a colon" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"></div><figcaption>A 1×2 brick from above is a colon: the Legos of robotics, in one mark</figcaption></figure>
   </div>
 </div>
-<div class="sec" id="joint-rule">
-  <div class="hd"><h2>The one rule</h2><p>A joint only ever sits between two things that connect: two modules, two product names, two steps of a build. If nothing connects, there is no joint.</p></div>
+<div class="sec v-stack" id="joint-rule">
+  <div class="hd"><span class="ix m">03.2</span><h2>The one rule</h2><p>A joint only ever sits between two things that connect: two modules, two product names, two steps of a build. If nothing connects, there is no joint.</p></div>
   <div class="grid g4 dd">
     <div class="tile"><div class="nm">co<span class="jt"></span>act</div><span class="ok">Between co and a module name</span></div>
     <div class="tile"><div style="display:flex;align-items:center;justify-content:center;gap:4px"><img src="assets/cosense.webp" alt="" style="width:38%"><span class="jt" style="font-size:90px"></span><img src="assets/coact.webp" alt="" style="width:42%"></div><span class="ok">Between two modules</span></div>
@@ -298,16 +298,16 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     <div class="tile"><div style="font-size:30px;line-height:1.3">Hardware made <span class="jt"></span> simple</div><span class="no">Inside a sentence, as decoration</span></div>
   </div>
 </div>
-<div class="sec" id="joint-build">
-  <div class="hd"><h2>Snap a robot together</h2><p>Add modules to the bus. Each new one snaps on with a joint, and the system line updates the way the co:system API would list it.</p></div>
+<div class="sec v-center" id="joint-build">
+  <div class="hd"><span class="ix m">03.3</span><h2>Snap a robot together</h2><p>Add modules to the bus. Each new one snaps on with a joint, and the system line updates the way the co:system API would list it.</p></div>
   <div class="demo">
     <div class="rack" id="rack"></div>
     <div class="chain" id="chain" aria-live="polite"></div>
     <div class="out"><span class="m" id="spec"></span><button class="btn ghost" id="reset">Clear the bus</button></div>
   </div>
 </div>
-<div class="sec" id="joint-naming">
-  <div class="hd"><h2>Naming</h2><p>co, then the joint, then one lowercase word. No space after the colon, no capitals. In body text the colon is typed and stays in ink. In display sizes it is drawn as the joint, in violet.</p></div>
+<div class="sec v-split" id="joint-naming">
+  <div class="hd"><span class="ix m">03.4</span><h2>Naming</h2><p>co, then the joint, then one lowercase word. No space after the colon, no capitals. In body text the colon is typed and stays in ink. In display sizes it is drawn as the joint, in violet.</p></div>
   <div class="grid g2">
     <div class="tile" style="background:var(--alu);color:var(--gr);min-height:200px;display:flex;flex-direction:column;justify-content:space-between"><div class="nm">co<span class="jt"></span>system</div><span class="cap" style="color:#55585d">Display, 40 px and up</span></div>
     <div class="tile" style="background:var(--wh);color:var(--gr);min-height:200px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-size:17px;max-width:40ch">co:sense streams orientation to the co:system loop at 1 kHz, on the same bus as every co:act on the robot.</p><span class="cap" style="color:#55585d">Body text, typed colon</span></div>
@@ -335,20 +335,20 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
   <div class="bt"><span class="n m">04</span><p>Violet is anodised into the co:act ring. It is a material, not a light, so it stays, and only where something connects.</p><h1>Colour</h1></div>
   <div class="bm" style="background:#CDD0D3"><img class="ct" src="assets/coact.webp" alt=""></div>
 </div>
-<div class="sec" id="colour-palette">
-  <div class="hd"><h2>Palette</h2><p>Three neutrals taken from the hardware and one accent. Click a colour to copy its hex.</p></div>
+<div class="sec v-stack" id="colour-palette">
+  <div class="hd"><span class="ix m">04.1</span><h2>Palette</h2><p>Three neutrals taken from the hardware and one accent. Click a colour to copy its hex.</p></div>
   <div class="pal" id="pal"></div>
 </div>
-<div class="sec" id="colour-proportion">
-  <div class="hd"><h2>Proportion</h2><p>Most of any page is metal and white. Graphite carries type and the hardware itself. Violet stays near 2%: if it is easy to spot from across the room, there is too much.</p></div>
+<div class="sec v-split" id="colour-proportion">
+  <div class="hd"><span class="ix m">04.2</span><h2>Proportion</h2><p>Most of any page is metal and white. Graphite carries type and the hardware itself. Violet stays near 2%: if it is easy to spot from across the room, there is too much.</p></div>
   <div class="prop"><div style="flex:58;background:#D7D9DB;color:#17181A">Aluminium 58</div><div style="flex:22;background:#F7F7F5;color:#17181A">White 22</div><div style="flex:18;background:#17181A;color:#F7F7F5">Graphite 18</div><div style="flex:2;background:#8B6CF6"></div></div>
 </div>
-<div class="sec" id="colour-contrast">
-  <div class="hd"><h2>Contrast</h2><p>Text pairs pass WCAG AA at body size. Violet is for joints and large display only, never for running text on metal.</p></div>
+<div class="sec v-side" id="colour-contrast">
+  <div class="hd"><span class="ix m">04.3</span><h2>Contrast</h2><p>Text pairs pass WCAG AA at body size. Violet is for joints and large display only, never for running text on metal.</p></div>
   <div class="demo scroll"><table class="ct" style="width:100%;border-collapse:collapse"><thead><tr><th>Sample</th><th>Pair</th><th>Use</th><th style="text-align:right">Ratio</th></tr></thead><tbody id="ctb"></tbody></table></div>
 </div>
-<div class="sec" id="colour-retired">
-  <div class="hd"><h2>Retired</h2><p>The banner yellow and the violet glow on near-black go. They are the category default, and the yellow fought the violet for the same job.</p></div>
+<div class="sec v-stack" id="colour-retired">
+  <div class="hd"><span class="ix m">04.4</span><h2>Retired</h2><p>The banner yellow and the violet glow on near-black go. They are the category default, and the yellow fought the violet for the same job.</p></div>
   <div class="ret">
     <div class="tile" style="padding:0;background:#0A0A0B"><img src="assets/now_products.webp" alt="Current product row: small renders in dark cards under a yellow banner" style="width:100%;display:block;opacity:.85"></div>
     <div class="grid g2">
@@ -417,8 +417,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
   <div class="bt"><span class="n m">05</span><p>One grotesk for everything people read, one mono for everything machines measure. The logo stays its own drawing.</p><h1>Typography</h1></div>
   <div class="bm" style="background:#232427"><span class="aa">Aa</span></div>
 </div>
-<div class="sec" id="type-families">
-  <div class="hd"><h2>Families</h2><p>Two families, each with one job. Host Grotesk carries everything people read; Geist Mono carries everything a machine measures. Both are free on Google Fonts and replace Space Grotesk, Manrope and IBM Plex Mono.</p></div>
+<div class="sec v-stack" id="type-families">
+  <div class="hd"><span class="ix m">05.1</span><h2>Families</h2><p>Two families, each with one job. Host Grotesk carries everything people read; Geist Mono carries everything a machine measures. Both are free on Google Fonts and replace Space Grotesk, Manrope and IBM Plex Mono.</p></div>
   <div class="tf">
     <div class="cd lt"><div class="top m"><span>Primary</span><span>Headlines · body · names</span></div>
       <div class="nm">Host Grotesk</div>
@@ -430,8 +430,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
       <div class="wt"><div><span class="m">Regular 400</span><b class="m" style="font-weight:400">1 kHz · &lt; 20 µs</b></div><div><span class="m">Medium 500</span><b class="m" style="font-weight:500">EtherCAT</b></div></div></div>
   </div>
 </div>
-<div class="sec" id="type-scale">
-  <div class="hd"><h2>Scale</h2><p>Seven steps on a clear ratio. Headlines run tight, with negative tracking that grows with size; body text breathes at 155% and never runs past 70 characters a line.</p></div>
+<div class="sec v-stack" id="type-scale">
+  <div class="hd"><span class="ix m">05.2</span><h2>Scale</h2><p>Seven steps on a clear ratio. Headlines run tight, with negative tracking that grows with size; body text breathes at 155% and never runs past 70 characters a line.</p></div>
   <div class="ramp">
     <div class="rw"><div class="k"><b>Display</b><span>96 / 90 · −5%</span></div><div class="s" style="font-size:clamp(52px,7vw,96px);line-height:.94;letter-spacing:-.05em">One stack.</div></div>
     <div class="rw"><div class="k"><b>H1</b><span>56 / 58 · −4%</span></div><div class="s" style="font-size:clamp(36px,4.6vw,56px);line-height:1.04;letter-spacing:-.04em">Hardware that composes.</div></div>
@@ -442,8 +442,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     <div class="rw"><div class="k"><b>Spec</b><span>Mono 13 / 20 · 0</span></div><div class="m" style="font-size:13px">EtherCAT · 100 Mb/s · distributed clocks</div></div>
   </div>
 </div>
-<div class="sec" id="type-use">
-  <div class="hd"><h2>In use</h2><p>The two families together: a page section and a product card. Grotesk leads, mono labels the numbers, and nothing else is needed.</p></div>
+<div class="sec v-center" id="type-use">
+  <div class="hd"><span class="ix m">05.3</span><h2>In use</h2><p>The two families together: a page section and a product card. Grotesk leads, mono labels the numbers, and nothing else is needed.</p></div>
   <div class="use">
     <div class="cd pg"><span class="tag">co:system · early 2027</span><h3>Robots, <span>snapped together.</span></h3><p>A unified EtherCAT architecture, a real-time control API and modular hardware designed to snap together. Build and iterate at software speed.</p>
       <div class="row"><div><span class="m lb">bus</span><span class="m vl">EtherCAT</span></div><div><span class="m lb">loop</span><span class="m vl">1 kHz</span></div><div><span class="m lb">jitter</span><span class="m vl">&lt; 20 µs</span></div></div></div>
@@ -451,16 +451,16 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
       <div class="row"><div><span class="m lb">bus</span><span class="m vl">EtherCAT</span></div><div><span class="m lb">mode</span><span class="m vl">impedance</span></div><div><span class="m lb">status</span><span class="m vl">2027</span></div></div></div>
   </div>
 </div>
-<div class="sec" id="type-twotone">
-  <div class="hd"><h2>Two-tone headlines</h2><p>One sentence, two tones. The first clause states the fact in graphite, the rest carries the meaning in grey, at the same size and weight. The tone switches at the first comma or full stop.</p></div>
+<div class="sec v-split" id="type-twotone">
+  <div class="hd"><span class="ix m">05.4</span><h2>Two-tone headlines</h2><p>One sentence, two tones. The first clause states the fact in graphite, the rest carries the meaning in grey, at the same size and weight. The tone switches at the first comma or full stop.</p></div>
   <div class="tt">
     <label for="ttIn">Type a headline to try it</label>
     <input id="ttIn" value="Robots, snapped together." maxlength="70">
     <div class="out2" id="ttOut"></div>
   </div>
 </div>
-<div class="sec" id="type-specs">
-  <div class="hd"><h2>Spec lines</h2><p>Numbers are part of the brand. Set them in mono, lowercase label above, value below, under a hairline. Middle dots separate values; units keep their space and never wrap.</p></div>
+<div class="sec v-split" id="type-specs">
+  <div class="hd"><span class="ix m">05.5</span><h2>Spec lines</h2><p>Numbers are part of the brand. Set them in mono, lowercase label above, value below, under a hairline. Middle dots separate values; units keep their space and never wrap.</p></div>
   <div class="ds">
     <div><span class="lb">bus</span><span class="vl">EtherCAT · 100 Mb/s</span></div>
     <div><span class="lb">loop</span><span class="vl">1 kHz typ.</span></div>
@@ -498,8 +498,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
   <div class="bt"><span class="n m">06</span><p>The module is the hero. One per frame, at hero size, on light metal. co:power already ships as an exploded view; show it.</p><h1>Hardware<br>imagery</h1></div>
   <div class="bm" style="background:#CDD0D3"><img class="ct" src="assets/copower.webp" alt=""></div>
 </div>
-<div class="sec" id="imagery-hero">
-  <div class="hd"><h2>One module, hero size</h2><p>Renders sit on aluminium with a soft contact shadow. Fill at least half the frame and keep the real colour of each part, anodised violet included.</p></div>
+<div class="sec v-stack" id="imagery-hero">
+  <div class="hd"><span class="ix m">06.1</span><h2>One module, hero size</h2><p>Renders sit on aluminium with a soft contact shadow. Fill at least half the frame and keep the real colour of each part, anodised violet included.</p></div>
   <div class="gal">
     <figure class="fg"><div class="tile"><img src="assets/coact.webp" alt="co:act actuator render"></div><figcaption>co:act</figcaption></figure>
     <figure class="fg"><div class="tile"><img src="assets/copower.webp" alt="co:power exploded stack render"></div><figcaption>co:power</figcaption></figure>
@@ -507,20 +507,20 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     <figure class="fg"><div class="tile"><img src="assets/cobattery.webp" alt="co:battery pack render" style="width:70%"></div><figcaption>co:battery</figcaption></figure>
   </div>
 </div>
-<div class="sec" id="imagery-dodont">
-  <div class="hd"><h2>Do and don't</h2><p>The hardware is beautiful. Anything that hides it, shrinks it or replaces it with an illustration is out.</p></div>
+<div class="sec v-split" id="imagery-dodont">
+  <div class="hd"><span class="ix m">06.2</span><h2>Do and don't</h2><p>The hardware is beautiful. Anything that hides it, shrinks it or replaces it with an illustration is out.</p></div>
   <div class="dodo">
     <figure><div class="im" style="background:#D7D9DB"><img src="assets/coact.webp" alt="" style="width:70%"></div><figcaption class="y">Real render, light metal, room to breathe</figcaption></figure>
     <figure><div class="im" style="background-image:url(assets/now_products.webp);background-size:250%;background-position:72% 48%"></div><figcaption class="n">Thumbnails in dark cards</figcaption></figure>
     <figure><div class="im" style="background-image:url(assets/now_hero.webp);background-size:190%;background-position:50% 40%"></div><figcaption class="n">A pixel robot standing in for the product</figcaption></figure>
   </div>
 </div>
-<div class="sec" id="imagery-people">
-  <div class="hd"><h2>People at the bench</h2><p>Context shots show the team and the workshop in daylight, unstaged. The coprod shirts do the branding; no overlays, no filters.</p></div>
+<div class="sec v-center" id="imagery-people">
+  <div class="hd"><span class="ix m">06.3</span><h2>People at the bench</h2><p>Context shots show the team and the workshop in daylight, unstaged. The coprod shirts do the branding; no overlays, no filters.</p></div>
   <div class="ppl"><img src="assets/team.webp" alt="The coprod team in the Prilly workshop"><img src="assets/cnc.webp" alt="Two engineers in coprod shirts at the CNC bench"></div>
 </div>
-<div class="sec" id="imagery-blender">
-  <div class="hd"><h2>Render spec</h2><p>For new hero shots in Blender. Every module shot the same way, so any two can sit side by side and snap.</p></div>
+<div class="sec v-side" id="imagery-blender">
+  <div class="hd"><span class="ix m">06.4</span><h2>Render spec</h2><p>For new hero shots in Blender. Every module shot the same way, so any two can sit side by side and snap.</p></div>
   <div class="demo scroll"><table class="shot" style="width:100%;border-collapse:collapse"><tbody>
     <tr><th>Camera</th><td>85 mm, f/8, 15° down tilt, 30° yaw to show two faces and one connector side</td></tr>
     <tr><th>Ground</th><td>Infinite cyclorama, flat #D7D9DB, roughness 0.6. Render a separate shadow pass</td></tr>
@@ -559,8 +559,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
   <div class="bt"><span class="n m">07</span><p>Things travel and snap. They never morph, spin or glow. One ease for everything.</p><h1>Motion</h1></div>
   <div class="bm" style="background:#232427"><div class="mm"><img src="assets/cosense.webp" alt=""><span class="jt"></span><img src="assets/coact.webp" alt=""></div></div>
 </div>
-<div class="sec" id="motion-snap">
-  <div class="hd"><h2>The snap</h2><p>Two modules slide in from the edges and stop 2c apart. The joint appears between them, then the name follows. 0.6 s travel, 0.12 s joint, one ease.</p></div>
+<div class="sec v-center" id="motion-snap">
+  <div class="hd"><span class="ix m">07.1</span><h2>The snap</h2><p>Two modules slide in from the edges and stop 2c apart. The joint appears between them, then the name follows. 0.6 s travel, 0.12 s joint, one ease.</p></div>
   <div class="player" id="player">
     <img class="a" src="assets/cosense.webp" alt="co:sense">
     <span class="jt"></span>
@@ -569,8 +569,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     <button class="replay" id="replay">Replay</button>
   </div>
 </div>
-<div class="sec" id="motion-ease">
-  <div class="hd"><h2>One ease</h2><p>cubic-bezier(0.2, 0.8, 0.2, 1). Fast out of the start, long soft landing, like a module seating on its contacts. 240 ms for interface, 600 ms for hardware.</p></div>
+<div class="sec v-split" id="motion-ease">
+  <div class="hd"><span class="ix m">07.2</span><h2>One ease</h2><p>cubic-bezier(0.2, 0.8, 0.2, 1). Fast out of the start, long soft landing, like a module seating on its contacts. 240 ms for interface, 600 ms for hardware.</p></div>
   <div class="ez">
     <div class="demo" style="background:var(--wh);color:var(--gr)"><svg viewBox="-20 -20 240 240" aria-label="Easing curve"><path d="M0 200H200V0" fill="none" stroke="#C9CCCF"/><path d="M0 200 C40 40 40 0 200 0" fill="none" stroke="#17181A" stroke-width="3"/><line x1="0" y1="200" x2="40" y2="40" stroke="#8E9196" stroke-dasharray="3 3"/><line x1="200" y1="0" x2="40" y2="0" stroke="#8E9196" stroke-dasharray="3 3"/><rect x="36" y="36" width="8" height="8" rx="1.8" fill="#8B6CF6"/><rect x="36" y="-4" width="8" height="8" rx="1.8" fill="#8B6CF6"/></svg></div>
     <div class="demo spl" style="border:0;align-content:start">
@@ -581,8 +581,8 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     </div>
   </div>
 </div>
-<div class="sec" id="motion-rules">
-  <div class="hd"><h2>Rules</h2><p>Motion explains how parts connect. If a movement does not show a connection, cut it.</p></div>
+<div class="sec v-stack" id="motion-rules">
+  <div class="hd"><span class="ix m">07.3</span><h2>Rules</h2><p>Motion explains how parts connect. If a movement does not show a connection, cut it.</p></div>
   <div class="grid g3 rl">
     <div class="tile"><h3>Travel, then snap</h3><p>Modules move on straight lines and stop. No bounce, no overshoot, no spin.</p></div>
     <div class="tile"><h3>Buttons stay put</h3><p>On hover a button changes fill only. It never lifts, slides or follows the cursor.</p></div>
@@ -605,20 +605,53 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
 .hero .mods{position:absolute;right:3cqw;top:11cqw;height:33cqw;display:flex;align-items:center;gap:1cqw}
 .hero .mods .jt{font-size:8cqw}
 .hero .sp{position:absolute;left:3.5cqw;right:3.5cqw;bottom:3cqw;border-top:1px solid rgba(23,24,26,.15);padding-top:1.6cqw;display:flex;justify-content:space-between;font-size:1cqw;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.post{border-radius:14px;overflow:hidden;position:relative;container-type:inline-size}
-.post .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;justify-content:space-between}
-.post h3{font-size:13cqw;letter-spacing:-.05em;line-height:.95}
-.post .m{font-size:3.4cqw;opacity:.7}
-.post svg.lo{height:5cqw;width:auto}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.post{border-radius:14px;overflow:hidden;position:relative;container-type:inline-size;aspect-ratio:4/5}
+.post .m{letter-spacing:0}
+/* P1: wordmark bleeds off the top, spec row, hero render, strap bleeds off the bottom */
+.p1{background:#17181A;color:#F7F7F5}
+.p1 .wm{position:absolute;left:3.6cqw;top:1cqw;font-size:37cqw;font-weight:500;letter-spacing:-.065em;line-height:.8;white-space:nowrap}
+.p1 .sp{position:absolute;left:5cqw;right:5cqw;top:33cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:3cqw;font-size:2.3cqw;line-height:1.35;color:#9A9DA2}
+.p1 .sp b{display:block;font-weight:400;color:#F7F7F5}
+.p1 img{position:absolute;left:15%;width:70%;top:44cqw}
+.p1 .st{position:absolute;left:4cqw;bottom:2.6cqw;font-size:12.4cqw;font-weight:500;letter-spacing:-.05em;line-height:.8;white-space:nowrap}
+.p1 .st span{color:#5E6166}
+/* P2: three numbered bands, the active one anodised */
+.p2{background:#C9CCCF;color:#17181A;display:flex;flex-direction:column;padding:4%;gap:0}
+.p2 .bd{flex:none;height:21cqw;border:1px solid rgba(23,24,26,.28);background:#D7D9DB;padding:2.6cqw 3.4cqw;position:relative;margin-top:-1px}
+.p2 .bd.on{background:#8B6CF6;border-color:#8B6CF6}
+.p2 .bd .tl{display:flex;justify-content:space-between;font-size:2.1cqw;color:rgba(23,24,26,.62)}
+.p2 .bd.on .tl{color:rgba(23,24,26,.78)}
+.p2 .bd h4{position:absolute;left:3.4cqw;bottom:2.4cqw;margin:0;font-size:10cqw;font-weight:400;letter-spacing:-.045em;line-height:1}
+.p2 .bd i{position:absolute;right:3.4cqw;bottom:4.2cqw;width:14cqw;height:1px;background:currentColor;opacity:.55}
+.p2 .ph{flex:1;margin:3cqw -4cqw -4cqw;background:#ECEDEE;position:relative;overflow:hidden}
+.p2 .ph img{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-46%)}
+.p2 .ph .m{position:absolute;left:4cqw;bottom:3cqw;font-size:2.1cqw;color:#55585d}
+/* P3: construction sheet */
+.p3{background:#1C1D20;color:#F7F7F5}
+.p3 .tl{position:absolute;left:5cqw;top:5cqw;font-size:4.4cqw;line-height:1.1;font-weight:500;letter-spacing:-.02em}
+.p3 .tr{position:absolute;right:5cqw;top:5.4cqw;width:36cqw;text-align:right;font-size:2.1cqw;line-height:1.45;color:#9A9DA2}
+.p3 svg.dw{position:absolute;left:10%;top:22%;width:80%;height:auto}
+.p3 .ft{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;display:flex;align-items:center;gap:3cqw;font-size:3cqw;color:#9A9DA2}
+.p3 .ft hr{flex:1;border:0;border-top:1px solid rgba(255,255,255,.2);margin:0}
+.p3 .ft .lo{width:30cqw;display:block;color:#F7F7F5;flex:none}
+/* P4: hiring, one photo on black, footer row with slashes */
+.p4{background:#0E0F11;color:#F7F7F5}
+.p4 .tr{position:absolute;right:5cqw;top:5cqw;text-align:right;font-size:2.1cqw;line-height:1.45;color:#9A9DA2}
+.p4 .ph{position:absolute;left:5cqw;right:5cqw;top:16cqw;height:56cqw;background:url(assets/cnc.webp) center 40%/cover;border-radius:1.2cqw}
+.p4 h4{position:absolute;left:5cqw;top:78cqw;margin:0;font-size:9cqw;font-weight:500;letter-spacing:-.045em;line-height:.98}
+.p4 h4 span{color:#6E7176}
+.p4 .ft{position:absolute;left:5cqw;right:5cqw;bottom:4.4cqw;display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;align-items:center;gap:2cqw;font-size:2.1cqw;color:#9A9DA2}
+.p4 .ft .lo{width:4.4cqw;color:#F7F7F5;display:block}
+.p4 .ft em{font-style:normal;text-align:center;color:#55585d}
 @media(max-width:760px){.apps{grid-template-columns:1fr}}
 </style>
 <div class="ban dk">
   <div class="bt"><span class="n m">08</span><p>The system at work: the homepage, a launch poster, the hiring post and the shop tile for co:system's early 2027 launch.</p><h1>Applications</h1></div>
   <div class="bm" style="background:url(assets/team.webp) center 30%/cover"></div>
 </div>
-<div class="sec" id="app-site">
-  <div class="hd"><h2>Homepage hero</h2><p>Light metal, a two-tone line and two real modules joined by the joint. The pre-order lives in the nav; no banner competes with it.</p></div>
+<div class="sec v-center" id="app-site">
+  <div class="hd"><span class="ix m">08.1</span><h2>Homepage hero</h2><p>Light metal, a two-tone line and two real modules joined by the joint. The pre-order lives in the nav; no banner competes with it.</p></div>
   <div class="hero">
     <div class="nv"><span data-logo="lockup"></span><nav><span>Products</span><span>System</span><span>Careers</span><span>Community</span></nav><b class="m">Pre-order co:sense</b></div>
     <h2>Robots,<br><span>snapped<br>together.</span></h2>
@@ -627,14 +660,32 @@ main{padding:20px clamp(12px,2.4vw,28px) 120px}
     <div class="sp m"><span>EtherCAT · 100 Mb/s</span><span>Loop · 1 kHz</span><span>Jitter · &lt; 20 µs</span><span>Designed in Prilly, CH</span></div>
   </div>
 </div>
-<div class="sec" id="app-social">
-  <div class="hd"><h2>Poster, hiring, shop</h2><p>One module or one message per frame. The lockup signs off at the bottom, the joint appears only where two things connect.</p></div>
+<div class="sec v-stack" id="app-social">
+  <div class="hd"><span class="ix m">08.2</span><h2>Posters</h2><p>One idea per poster, pinned to the edges: big type bleeds off one side, a spec row in mono, one module or one photo in the middle, and the sign-off on a hairline. The joint appears only where two things connect.</p></div>
   <div class="apps">
-    <div class="post" style="background:#17181A;color:#F7F7F5;aspect-ratio:4/5"><div class="in"><h3>co<span class="jt"></span>act</h3><img src="assets/coact.webp" alt="co:act on graphite" style="width:86%;align-self:center"><div style="display:flex;justify-content:space-between;align-items:flex-end"><span class="m">The motion module</span><span class="m">co:system · early 2027</span></div></div></div>
-    <div class="post" style="background:#D7D9DB;color:#17181A;aspect-ratio:4/5"><div class="in"><span class="m">coprod is hiring</span><div><img src="assets/cnc.webp" alt="" style="width:100%;border-radius:2.4cqw;display:block;margin-bottom:6cqw"><h3>Brand <span style="color:#8E9196">and marketing.</span></h3></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="m">Prilly, CH · coprod.co/careers</span><span data-logo="symbol" class="lo-s" style="height:7cqw;display:block"></span></div></div></div>
-    <div class="post" style="background:#F7F7F5;color:#17181A;aspect-ratio:4/5"><div class="in"><div style="display:flex;justify-content:space-between"><span class="m">Pre-order</span><span class="m">IMU · AHRS</span></div><img src="assets/cosense.webp" alt="co:sense" style="width:70%;align-self:center"><div><h3 style="font-size:11cqw">co<span class="jt"></span>sense</h3><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4cqw"><span class="m">One bus. One clock.</span><span style="background:#17181A;color:#F7F7F5;border-radius:999px;padding:2cqw 4cqw;font-size:3.4cqw">Pre-order</span></div></div></div></div>
+    <div class="post p1" aria-label="Launch poster for co:act"><div class="wm">co<span class="jt"></span>act</div>
+      <div class="sp m"><span>Module<b>Actuator</b></span><span>Bus<b>EtherCAT</b></span><span>Loop<b>1 kHz</b></span><span>Made in<b>Prilly, CH</b></span></div>
+      <img src="assets/coact.webp" alt="co:act actuator">
+      <div class="st">Snaps in. <span>Moves.</span></div></div>
+    <div class="post p2" aria-label="Poster: sense, snap, move">
+      <div class="bd"><div class="tl m"><span>co:sense · orientation</span><span>01</span></div><h4>Sense.</h4><i></i></div>
+      <div class="bd on"><div class="tl m"><span>the joint · one bus</span><span>02</span></div><h4>Snap.</h4><i></i></div>
+      <div class="bd"><div class="tl m"><span>co:act · motion</span><span>03</span></div><h4>Move.</h4><i></i></div>
+      <div class="ph"><img src="assets/cosense.webp" alt="co:sense IMU"><span class="m">co:system · early 2027</span></div></div>
+    <div class="post p3" aria-label="Construction poster for the joint"><div class="tl">Joint<br>structure</div>
+      <div class="tr m">The colon from the wordmark, measured. Two squares of side c, corners at 22%, set 2c apart. Every connection on every surface uses it.</div>
+      <svg class="dw" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <g stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"><path d="M0 100H400M0 156H400M0 268H400M0 324H400M172 0V400M228 0V400"/></g>
+        <rect x="172" y="100" width="56" height="56" rx="12.3" fill="#8B6CF6"/><rect x="172" y="268" width="56" height="56" rx="12.3" fill="#8B6CF6"/>
+        <g stroke="rgba(255,255,255,.75)"><path d="M262 100V156M257 100H267M257 156H267"/><path d="M262 156V268M257 268H267"/><path d="M172 352H228M172 347V357M228 347V357"/><path d="M118 104H166"/></g>
+        <g fill="#F7F7F5" font-family="Geist Mono, monospace" font-size="12"><text x="274" y="132">c</text><text x="274" y="216">2c</text><text x="196" y="376">c</text><text x="62" y="108">r 22%</text></g>
+      </svg>
+      <div class="ft m"><span>×</span><hr><span class="lo" data-logo="lockup"></span><hr><span>×</span></div></div>
+    <div class="post p4" aria-label="Hiring poster"><div class="tr m">coprod is hiring<br>Brand and marketing</div><div class="ph"></div>
+      <h4>Make hardware <span>look as good as it works.</span></h4>
+      <div class="ft m"><span class="lo" data-logo="symbol"></span><em>//</em><span>Prilly, CH</span><em>//</em><span>Full time</span><em>//</em><span>coprod.co/careers</span></div></div>
   </div>
-  <p class="cap" style="margin:14px 0 0">Layouts are proposals for direction B. Product facts come from coprod.co; poster and hiring copy are drafts.</p>
+  <p class="cap" style="margin:14px 0 0">Product facts come from coprod.co; poster and hiring copy are drafts.</p>
 </div>
 </section>
 
@@ -843,5 +894,26 @@ $('#q').addEventListener('input', e => { const q = e.target.value.trim().toLower
 $('#q').addEventListener('keydown', e => { if (e.key!=='Enter') return; const li = $$('#nav li').find(l=>l.style.display!=='none'); if (li) location.hash = li.dataset.c; });
 }
 </script>
+<style id="sec-variants">
+/* Four section compositions, so the page has rhythm instead of one repeated header. */
+.hd .ix{font-size:12.5px;color:var(--mute);letter-spacing:0}
+.v-split>.hd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);padding-top:14px;row-gap:28px;margin-bottom:28px}
+.v-split>.hd .ix{grid-column:1/-1}
+.v-split>.hd p{align-self:end}
+.v-stack>.hd{display:block;margin-bottom:32px}
+.v-stack>.hd h2{margin-top:18px;max-width:16ch}
+.v-stack>.hd p{margin-top:16px;max-width:46ch}
+.v-center>.hd{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto 36px;max-width:620px}
+.v-center>.hd h2{margin-top:16px}
+.v-center>.hd p{margin-top:14px;max-width:44ch}
+.v-side{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(24px,4vw,56px);align-items:start}
+.v-side>.hd{grid-column:1;grid-row:1/span 12;display:block;position:sticky;top:28px;margin:0}
+.v-side>.hd h2{margin-top:16px;font-size:clamp(28px,3vw,40px)}
+.v-side>.hd p{margin-top:14px;max-width:34ch}
+.v-side>:not(.hd){grid-column:2}
+.v-side>:not(.hd)+:not(.hd){margin-top:12px}
+@media(max-width:900px){.v-side{display:block}.v-side>.hd{position:static;margin-bottom:22px}.v-side>:not(.hd)+:not(.hd){margin-top:12px}}
+@media(max-width:760px){.v-split>.hd{grid-template-columns:1fr;row-gap:10px}.v-center>.hd{align-items:flex-start;text-align:left}}
+</style>
 </body>
 </html>
