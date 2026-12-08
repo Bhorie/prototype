@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coprod brand guidelines · concept by Bori</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="An unsolicited brand guideline concept for coprod by Bori. Not an official coprod document.">
+<meta name="claude:search" content="A brand guideline site for coprod, a Swiss modular robotics hardware company. Readers move through chapters on the logo, the colon joint motif, colour, type, hardware imagery, motion and applications, with live toggles, a logo playground, a module builder and copyable SVG and hex values. Light aluminium pages with graphite type and a single anodised violet accent, laid out like a brand portal or living style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a precise Swiss engineering manual that is calm and quietly confident.
+   IDEA: the colon in co: is a connector; every page is a module that snaps to the next.
+   PICTURE: their real hardware at hero size on light aluminium; the joint drawn as two rounded squares.
+   COLOUR and TYPE: aluminium ground, graphite ink, white surfaces, violet only on joints. Host Grotesk + Geist Mono.
+   LAYOUT: portal shell, sidebar of chapters, one chapter per view, image-led chapter openers, bottom breadcrumb. */
+:root{color-scheme:light dark;--shell:light-dark(#E3E5E7,#0F1012);--card:light-dark(#F7F7F5,#17181A);--ink:light-dark(#17181A,#EDEDEB);--mute:light-dark(#6B6E73,#9A9DA2);--line:light-dark(rgba(23,24,26,.10),rgba(255,255,255,.09));--soft:light-dark(#ECEDEE,#1F2023);
+--alu:#D7D9DB;--gr:#17181A;--wh:#F7F7F5;--vi:#8B6CF6;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--shell);color:var(--ink);font:16px/1.55 "Host Grotesk",ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+.m{font-family:"Geist Mono",ui-monospace,monospace}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--vi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the joint: the colon from the wordmark, two rounded squares */
+.jt{display:inline-block;position:relative;width:.12em;height:.46em;margin:0 .06em;vertical-align:0}
+.jt::before,.jt::after{content:"";position:absolute;left:0;width:.12em;height:.12em;border-radius:22%;background:var(--vi)}
+.jt::before{top:0}.jt::after{bottom:0}
+.jt.ink::before,.jt.ink::after{background:currentColor}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px 18px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;gap:4px;padding:4px 8px 8px}
+.brand svg{height:20px;width:auto;align-self:flex-start}
+.brand small{color:var(--mute);font-size:13px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 10px;height:40px}
+.search input{border:0;background:none;font:inherit;font-size:16px;color:var(--ink);width:100%;outline:0}
+.nav{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;min-height:40px}
+.nav a:hover{background:var(--soft)}
+.nav{position:relative}.nav li{position:relative;z-index:1}
+.nav .ind{position:absolute;left:0;top:0;width:100%;height:40px;border-radius:10px;background:var(--card);box-shadow:0 1px 0 var(--line);transition:transform .42s var(--ease),width .42s var(--ease),height .42s var(--ease);z-index:0;pointer-events:none}
+.nav a[aria-current]{background:none}.nav a[aria-current]:hover{background:none}
+.nav .th{width:22px;height:22px;border-radius:6px;background:var(--alu) center/cover;flex:none}
+.nav .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease),opacity .3s var(--ease);opacity:0}
+.nav .sub>div{overflow:hidden;display:flex;flex-direction:column;margin:2px 0 0 40px;border-left:1px solid var(--line)}
+.nav li.on .sub{grid-template-rows:1fr;opacity:1}
+.nav li.on .sub>div{margin-bottom:6px}
+.nav .sub a{font-size:13.5px;color:var(--mute);min-height:30px;padding:4px 10px;border-radius:0}
+.nav .sub a:hover{color:var(--ink);background:none}
+.side .foot{margin-top:auto;color:var(--mute);font-size:13px;padding:0 8px}
+main{padding:20px clamp(12px,2.4vw,28px) 120px}
+.ch{display:none;max-width:1180px;margin:0 auto;background:var(--card);border-radius:22px;padding:12px;box-shadow:0 1px 0 var(--line)}
+.ch.on{display:block}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;z-index:5;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;background:var(--shell);border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0;flex:none}.brand small,.search,.side .foot,.nav .sub{display:none!important}.nav{flex-direction:row;flex:none}.nav li{flex:none}.nav a{white-space:nowrap}.nav .ind{height:40px}}
+.disc{font-size:13px;line-height:1.45;color:var(--mute);padding:10px 14px;margin:12px 12px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.disc a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+</style>
+<div class="app">
+<aside class="side" aria-label="Chapters">
+  <div class="brand"><span id="sideLogo"></span><small>Brand guidelines · v1</small></div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search the guide" aria-label="Search the guide"></label>
+  <ul class="nav" id="nav"></ul>
+  <div class="foot">Concept by Bori<br>Not an official coprod document · Dec 2026</div>
+</aside>
+<main id="main">
+<div class="disc" role="note">A concept by <a href="https://boridesigns.me" target="_blank" rel="noopener">Bori</a>, made unsolicited. Not an official coprod document; the coprod name, logo and renders belong to coprod.</div>
+
+<style>
+.ban{position:relative;border-radius:14px;overflow:hidden;min-height:clamp(320px,32vw,420px);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:10px;padding:10px;background:#D7D9DB;color:var(--gr)}
+.ban.dk{background:#17181A;color:#F7F7F5}
+.ban .bt{display:flex;flex-direction:column;padding:clamp(14px,2vw,26px)}
+.ban .n{font-size:13px;opacity:.6}
+.ban p{font-size:15px;line-height:1.5;max-width:36ch;margin:14px 0 0;opacity:.85}
+.ban h1{font-size:clamp(46px,6vw,92px);letter-spacing:-.05em;line-height:.92;margin-top:auto;padding-top:28px}
+.ban .bm{border-radius:8px;overflow:hidden;position:relative;display:grid;place-items:center;min-height:240px}
+.ban .bm .ct{position:absolute;left:6%;top:6%;width:88%;height:88%;object-fit:contain}
+.ban .bm .aa{font-size:clamp(140px,18vw,280px);letter-spacing:-.06em;font-weight:500;color:#3A3C40;line-height:1}
+.ban .bm .mm{display:flex;align-items:center;justify-content:center;gap:4px;width:90%}.ban .bm .mm img{width:32%}.ban .bm .mm img:last-child{width:44%}.ban .bm .mm .jt{font-size:clamp(60px,7vw,110px)}
+.sec{padding:clamp(36px,5vw,64px) clamp(12px,2.4vw,28px) 8px;scroll-margin-top:12px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:22px;align-items:start}
+.hd h2{font-size:clamp(32px,4vw,48px)}
+.hd p{margin:0;color:var(--mute);font-size:15.5px;max-width:52ch}
+.hd p+p{margin-top:8px}
+.demo{background:light-dark(#FFFFFF,#202125);border-radius:16px;padding:clamp(14px,2vw,22px);position:relative}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{border-radius:14px;background:var(--soft);padding:16px;position:relative;overflow:hidden}
+.cap{font-size:13px;color:var(--mute)}
+.pill{display:inline-flex;gap:4px;background:var(--soft);border-radius:999px;padding:3px}
+.pill button{border:0;background:none;border-radius:999px;padding:0 14px;height:34px;font-size:13.5px;cursor:pointer;color:var(--mute)}
+.pill button{transition:background .2s var(--ease),color .2s var(--ease)}
+.pill button[aria-pressed=true]{background:var(--gr);color:#F7F7F5}
+.pill.seg{position:relative}.pill.seg .th2{position:absolute;top:3px;left:0;height:calc(100% - 6px);border-radius:999px;background:var(--gr);transition:transform .36s var(--ease),width .36s var(--ease)}
+.pill.seg button{position:relative;z-index:1}.pill.seg button[aria-pressed=true]{background:none}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.rv.in{opacity:1;transform:none}
+.cp,.hx{display:inline-block}
+.btn{border:0;border-radius:999px;height:44px;padding:0 20px;background:var(--gr);color:#F7F7F5;font-size:14.5px;cursor:pointer;transition:background .15s}
+.btn:hover{background:#34363A}
+.btn.ghost{background:var(--soft);color:var(--ink)}.btn.ghost:hover{background:var(--line)}
+@media(max-width:760px){.ban{grid-template-columns:1fr}.ban .bm{order:-1;min-height:200px}.hd{grid-template-columns:1fr;gap:10px}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ 01 INTRODUCTION ============ -->
+<section class="ch" id="intro" data-title="Introduction" data-th="url(assets/snap.webp)">
+<style>
+.idea{font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:1.02;max-width:20ch}
+.idea span{color:var(--mute)}
+.pr .tile{min-height:250px;display:flex;flex-direction:column;justify-content:space-between;background:var(--alu);color:var(--gr)}
+.pr h3{font-size:22px}
+.pr p{margin:6px 0 0;font-size:14.5px;color:#4a4d52}
+.fam .tile{background:var(--alu);color:var(--gr);display:flex;flex-direction:column;gap:10px;min-height:280px}
+.fam img{width:100%;height:170px;object-fit:contain}
+.fam b{font-weight:500;font-size:24px;letter-spacing:-.02em}
+.fam .m{font-size:12.5px;color:#55585d}
+.ba{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.ba img{width:100%;border-radius:12px;display:block}
+.rows{display:flex;flex-direction:column}
+.rows div{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rows div:first-child{color:var(--mute);font-size:13px}
+.rows i{font-style:normal;color:var(--mute)}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
+</style>
+<div class="ban">
+  <div class="bt"><span class="n m">01</span><p>coprod makes robot hardware that snaps together. This guide turns that one fact into a brand: everything here is built from the joint between two modules.</p><h1>Introduction</h1></div>
+  <div class="bm" style="background:url(assets/snap.webp) center/cover"></div>
+</div>
+<div class="sec" id="intro-idea">
+  <p class="idea">The colon in co: is a connector. <span>Two contacts, one snap.</span></p>
+</div>
+<div class="sec" id="intro-principles">
+  <div class="hd"><h2>Principles</h2><p>Three rules sit above every other page. When a decision is unclear, come back here.</p></div>
+  <div class="grid g3 pr">
+    <div class="tile"><img src="assets/coact.webp" alt="" style="width:62%;align-self:flex-end"><div><h3>Show the hardware</h3><p>The module is the hero. Real renders at hero size, never a stand-in or a thumbnail.</p></div></div>
+    <div class="tile"><div style="font-size:120px;line-height:1"><span class="jt"></span></div><div><h3>One joint, one colour</h3><p>Violet only marks a joint or an anodised part. Nothing else on the page gets it.</p></div></div>
+    <div class="tile" style="background:linear-gradient(160deg,#E9EAEC,#C9CCCF)"><div class="m" style="font-size:13px;color:#55585d">#D7D9DB</div><div><h3>Light metal, not glow</h3><p>Pages sit on aluminium and white. Depth comes from the renders, not from neon on black.</p></div></div>
+  </div>
+</div>
+<div class="sec" id="intro-family">
+  <div class="hd"><h2>The family</h2><p>Four module lines that compose into one robot on one bus. Names are always lowercase, joined by the colon.</p></div>
+  <div class="grid g4 fam" id="famGrid"></div>
+</div>
+<div class="sec" id="intro-change">
+  <div class="hd"><h2>What changes</h2><p>We keep the logo, the team photography and the product renders. We change the ground, the colour logic and the type.</p></div>
+  <div class="ba">
+    <figure style="margin:0"><img src="assets/now_hero.webp" alt="The coprod.co homepage today: near-black page, pixel robot, yellow banner, violet button"><figcaption class="cap" style="margin-top:8px">coprod.co today</figcaption></figure>
+    <div class="rows">
+      <div><span></span><span>Today</span><span>Direction B</span></div>
+      <div><span>Ground</span><i>Near-black #0A0A0B</i><span>Aluminium #D7D9DB</span></div>
+      <div><span>Accent</span><i>Violet glow plus yellow banner</i><span>Violet, on joints only</span></div>
+      <div><span>Type</span><i>Space Grotesk, Manrope, Plex Mono</i><span>Host Grotesk, Geist Mono</span></div>
+      <div><span>Hero</span><i>Pixel robot illustration</i><span>Real module renders</span></div>
+      <div><span>Motif</span><i>Glowing node diagram</i><span>The joint</span></div>
+      <div><span>Logo</span><i>Symbol and CO:PROD</i><span>Unchanged</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 02 LOGO ============ -->
+<section class="ch" id="logo" data-title="Logo" data-th="url(assets/imu.webp)">
+<style>
+.cons{background:var(--wh);border-radius:12px;color:var(--gr)}
+.cons svg{display:block;width:100%;height:auto}
+.cons .ly{transition:opacity .25s var(--ease)}
+.lg .tile{background:var(--alu);color:var(--gr);min-height:220px;display:grid;place-items:center;cursor:pointer;border:0;width:100%;transition:background .15s}
+.lg .tile:hover{background:#CDD0D3}
+.lg .tile.gr{background:var(--gr);color:#F7F7F5}.lg .tile.gr:hover{background:#26282B}
+.lg .tile svg{max-width:78%;max-height:120px;height:auto}
+.lg .tile .cap{position:absolute;left:14px;bottom:10px;color:inherit;opacity:.8}
+.lg .tile .cp{position:absolute;right:14px;bottom:10px;font-size:12.5px;opacity:.8}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
+.stage{border-radius:14px;min-height:380px;display:grid;place-items:center;background:var(--alu) center/cover;color:var(--gr);transition:background-color .2s;overflow:hidden}
+.stage{position:relative;transition:color .35s var(--ease)}.stage .lay{position:absolute;inset:0}.stage .lw{position:relative;width:var(--s,50%);transition:width .25s var(--ease)}.stage .lw svg{width:100%;height:auto;display:block}
+#cons .ly{transition:opacity .35s var(--ease),clip-path .7s var(--ease)}
+.ctl{background:var(--soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;font-size:13.5px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sw button{aspect-ratio:1;border-radius:10px;border:2px solid transparent;cursor:pointer;background:center/cover;min-height:44px}
+.sw button[aria-pressed=true]{border-color:var(--vi)}
+.ctl input[type=range]{width:100%;accent-color:var(--gr);height:44px}
+.drop{border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;color:var(--mute);cursor:pointer;min-height:44px;display:grid;place-items:center}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+.cl figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.cl .sw2{min-height:190px;border-radius:12px;display:grid;place-items:center;background:center/cover}
+.cl svg{width:62%;height:auto}
+.cl figcaption{font-size:13.5px;color:var(--mute)}
+.mis figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.mis .tile{background:var(--wh);color:var(--gr);min-height:160px;display:grid;place-items:center;padding:24px 18px;box-shadow:inset 0 0 0 1px rgba(23,24,26,.06)}
+.mis svg{width:80%;height:auto}
+.mis .x{font-size:13.5px;display:flex;gap:8px;align-items:center;color:var(--mute)}
+.mis .x::before{content:"";width:14px;height:14px;border-radius:50%;background:#D93A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.5 4.5l5 5m0-5l-5 5' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ms{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 40px}
+.ms div{display:flex;flex-direction:column;gap:8px;color:var(--gr)}
+@media(max-width:760px){.pg{grid-template-columns:1fr}.cl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="ban dk">
+  <div class="bt"><span class="n m">02</span><p>The symbol is already machined into every module. We keep the logo exactly as drawn and build the system around its colon.</p><h1>Logo</h1></div>
+  <div class="bm" style="background:#181818"><img class="ct" src="assets/imu.webp" alt=""></div>
+</div>
+<div class="sec" id="logo-construction">
+  <div class="hd"><h2>Construction</h2><p>The lockup is the existing symbol beside the CO:PROD wordmark. One unit measures everything: c, the side of a single colon square.</p><p>Switch the layers on and off to see how it is drawn.</p></div>
+  <div class="demo">
+    <div class="pill" role="group" aria-label="Construction layers" style="margin-bottom:12px">
+      <button aria-pressed="true" data-ly="geo">Geometry</button><button aria-pressed="false" data-ly="grid">Grid</button><button aria-pressed="false" data-ly="clear">Clearspace</button>
+    </div>
+    <div class="cons" id="cons"></div>
+  </div>
+</div>
+<div class="sec" id="logo-logos">
+  <div class="hd"><h2>Logos</h2><p>The lockup is the primary logo. Use the symbol alone where the name is already close by: hardware, app icons, avatars. Use the wordmark alone only in tight horizontal spaces.</p><p>Click any logo to copy it as SVG.</p></div>
+  <div class="pill" role="group" aria-label="Logo ground" style="margin-bottom:12px"><button aria-pressed="true" data-lg="alu">Aluminium</button><button aria-pressed="false" data-lg="gr">Graphite</button></div>
+  <div class="grid lg" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <button class="tile" data-copy="lockup" style="grid-column:1/-1;min-height:300px"><span data-logo="lockup" style="width:58%;display:block"></span><span class="cap">Lockup · primary</span><span class="cp m">Copy SVG</span></button>
+    <button class="tile" data-copy="symbol"><span data-logo="symbol" style="height:120px;display:block"></span><span class="cap">Symbol</span><span class="cp m">Copy SVG</span></button>
+    <button class="tile" data-copy="wordmark"><span data-logo="wordmark" style="width:70%;display:block"></span><span class="cap">Wordmark</span><span class="cp m">Copy SVG</span></button>
+  </div>
+</div>
+<div class="sec" id="logo-playground">
+  <div class="hd"><h2>Playground</h2><p>Try the logo on any ground or drop in your own photo. It switches between graphite and white by itself, the same way it should in real layouts.</p></div>
+  <div class="pg">
+    <div class="stage" id="stage"></div>
+    <div class="ctl">
+      <div><div class="cap" style="margin-bottom:6px">Ground</div><div class="sw" id="sw"></div></div>
+      <label class="drop" id="dropL"><input type="file" accept="image/*" id="file" hidden>Drop or choose a photo</label>
+      <div><div class="cap" style="margin-bottom:6px">Logo</div><div class="pill" role="group" aria-label="Logo type" id="pgKind"><button aria-pressed="true" data-k="lockup">Lockup</button><button aria-pressed="false" data-k="symbol">Symbol</button><button aria-pressed="false" data-k="wordmark">Wordmark</button></div></div>
+      <label><div class="cap" style="display:flex;justify-content:space-between">Size <span id="szv" class="m">50%</span></div><input type="range" min="20" max="80" value="50" id="sz" aria-label="Logo size"></label>
+    </div>
+  </div>
+</div>
+<div class="sec" id="logo-size">
+  <div class="hd"><h2>Clearspace and size</h2><p>Keep 3c of empty space on every side of the lockup, and 2c around the symbol. The lockup holds down to 96 px wide on screen and 24 mm in print. Below that, use the symbol, which reads at 16 px.</p></div>
+  <div class="grid g2">
+    <div class="demo" style="background:var(--wh)"><div class="ms" id="msL"></div><div class="cap" style="margin-top:14px">Lockup sizes</div></div>
+    <div class="demo" style="background:var(--wh)"><div class="ms" id="msS"></div><div class="cap" style="margin-top:14px">Symbol sizes, last one seen from 5 m</div></div>
+  </div>
+</div>
+<div class="sec" id="logo-colours">
+  <div class="hd"><h2>Logo colours</h2><p>Graphite on aluminium and white. White on graphite, violet and photography. The logo is always one solid colour, colon included.</p></div>
+  <div class="cl" id="cl"></div>
+</div>
+<div class="sec" id="logo-misuse">
+  <div class="hd"><h2>Misuse</h2><p>Keep the logo exactly as drawn. No stretching, rotating, outlines, recoloured parts or effects, and no return to the old glow on black.</p></div>
+  <div class="grid g4 mis" id="mis"></div>
+</div>
+</section>
+
+<!-- ============ 03 THE JOINT ============ -->
+<section class="ch" id="joint" data-title="The joint" data-th="url(assets/pogo.webp)">
+<style>
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.anat .tile{background:#ECEDEE;color:var(--gr);min-height:340px;display:grid;place-items:center}
+.fg{margin:0;display:flex;flex-direction:column;gap:10px}.fg figcaption{font-size:13.5px;color:var(--mute)}
+.dd .tile{min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--alu);color:var(--gr)}
+.dd .ok,.dd .no{font-size:12.5px;display:flex;gap:6px;align-items:center}
+.dd .ok::before,.dd .no::before{content:"";width:14px;height:14px;border-radius:50%}
+.dd .ok::before{background:#2E8B57}.dd .no::before{background:#D93A2B}
+.rack{display:flex;gap:8px;flex-wrap:wrap}
+.rack button{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 12px 8px 8px;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:56px;transition:background .15s,border-color .15s}
+.rack button:hover{background:var(--line)}
+.rack img{width:40px;height:40px;object-fit:contain}
+.chain{background:var(--alu);border-radius:14px;min-height:300px;margin-top:12px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;padding:26px 18px;color:var(--gr)}
+.chain .md{display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(92px,12vw,150px);border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.chain .md:hover span{color:#6B52D6}.chain .md span{transition:color .2s}
+.chain .md img{width:100%;aspect-ratio:1;object-fit:contain}
+.chain .md span{font-size:13px}
+.chain .jt{font-size:clamp(90px,10vw,130px);margin-bottom:28px}
+.chain .jt.pop::before,.chain .jt.pop::after{animation:pop .22s var(--ease) .52s both}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.out{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.out .m{font-size:14px}
+.nm{font-size:clamp(40px,6vw,80px);letter-spacing:-.04em;line-height:1}
+@media(max-width:760px){.anat{grid-template-columns:1fr}}
+</style>
+<div class="ban">
+  <div class="bt"><span class="n m">03</span><p>Two contacts, one snap. The colon from the wordmark leaves the logo and becomes the one graphic device of the brand.</p><h1>The joint</h1></div>
+  <div class="bm" style="background:url(assets/pogo.webp) center 42%/cover"></div>
+</div>
+<div class="sec" id="joint-anatomy">
+  <div class="hd"><h2>Anatomy</h2><p>The joint is the wordmark's colon, unchanged: two squares of side c, corners rounded to 22%, set 2c apart. It is never redrawn as dots, lines or arrows.</p></div>
+  <div class="anat">
+    <figure class="fg"><div class="tile" id="jtDraw"></div><figcaption>The colon from the wordmark, measured</figcaption></figure>
+    <figure class="fg"><div class="tile" style="background:var(--alu)"><img src="assets/brick.webp" alt="A 1 by 2 building brick seen from above, its two studs reading as a colon" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"></div><figcaption>A 1×2 brick from above is a colon: the Legos of robotics, in one mark</figcaption></figure>
+  </div>
+</div>
+<div class="sec" id="joint-rule">
+  <div class="hd"><h2>The one rule</h2><p>A joint only ever sits between two things that connect: two modules, two product names, two steps of a build. If nothing connects, there is no joint.</p></div>
+  <div class="grid g4 dd">
+    <div class="tile"><div class="nm">co<span class="jt"></span>act</div><span class="ok">Between co and a module name</span></div>
+    <div class="tile"><div style="display:flex;align-items:center;justify-content:center;gap:4px"><img src="assets/cosense.webp" alt="" style="width:38%"><span class="jt" style="font-size:90px"></span><img src="assets/coact.webp" alt="" style="width:42%"></div><span class="ok">Between two modules</span></div>
+    <div class="tile"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;font-size:46px;opacity:.9">
+      <span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span><span class="jt"></span></div><span class="no">As a pattern or texture</span></div>
+    <div class="tile"><div style="font-size:30px;line-height:1.3">Hardware made <span class="jt"></span> simple</div><span class="no">Inside a sentence, as decoration</span></div>
+  </div>
+</div>
+<div class="sec" id="joint-build">
+  <div class="hd"><h2>Snap a robot together</h2><p>Add modules to the bus. Each new one snaps on with a joint, and the system line updates the way the co:system API would list it.</p></div>
+  <div class="demo">
+    <div class="rack" id="rack"></div>
+    <div class="chain" id="chain" aria-live="polite"></div>
+    <div class="out"><span class="m" id="spec"></span><button class="btn ghost" id="reset">Clear the bus</button></div>
+  </div>
+</div>
+<div class="sec" id="joint-naming">
+  <div class="hd"><h2>Naming</h2><p>co, then the joint, then one lowercase word. No space after the colon, no capitals. In body text the colon is typed and stays in ink. In display sizes it is drawn as the joint, in violet.</p></div>
+  <div class="grid g2">
+    <div class="tile" style="background:var(--alu);color:var(--gr);min-height:200px;display:flex;flex-direction:column;justify-content:space-between"><div class="nm">co<span class="jt"></span>system</div><span class="cap" style="color:#55585d">Display, 40 px and up</span></div>
+    <div class="tile" style="background:var(--wh);color:var(--gr);min-height:200px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-size:17px;max-width:40ch">co:sense streams orientation to the co:system loop at 1 kHz, on the same bus as every co:act on the robot.</p><span class="cap" style="color:#55585d">Body text, typed colon</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 04 COLOUR ============ -->
+<section class="ch" id="colour" data-title="Colour" data-th="#8B6CF6">
+<style>
+.pal{display:grid;grid-template-columns:3fr 2fr 2fr 1.5fr;gap:8px}
+.pal button{border:0;border-radius:14px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:16px;cursor:pointer}
+.pal b{font-weight:500;font-size:22px;letter-spacing:-.02em}
+.pal .m{font-size:12.5px;opacity:.8;line-height:1.6}
+.prop{display:flex;height:56px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.prop div{display:flex;align-items:flex-end;padding:6px 10px;font-size:12.5px}
+.ct td,.ct th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}
+.ct th{color:var(--mute);font-weight:400;font-size:13px}
+.ct td.n{text-align:right;font-family:"Geist Mono",monospace;white-space:nowrap}
+.chip{display:inline-grid;place-items:center;width:64px;height:36px;border-radius:8px;font-weight:500}
+.ret{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){.pal{grid-template-columns:1fr 1fr}.ret{grid-template-columns:1fr}}
+</style>
+<div class="ban">
+  <div class="bt"><span class="n m">04</span><p>Violet is anodised into the co:act ring. It is a material, not a light, so it stays, and only where something connects.</p><h1>Colour</h1></div>
+  <div class="bm" style="background:#CDD0D3"><img class="ct" src="assets/coact.webp" alt=""></div>
+</div>
+<div class="sec" id="colour-palette">
+  <div class="hd"><h2>Palette</h2><p>Three neutrals taken from the hardware and one accent. Click a colour to copy its hex.</p></div>
+  <div class="pal" id="pal"></div>
+</div>
+<div class="sec" id="colour-proportion">
+  <div class="hd"><h2>Proportion</h2><p>Most of any page is metal and white. Graphite carries type and the hardware itself. Violet stays near 2%: if it is easy to spot from across the room, there is too much.</p></div>
+  <div class="prop"><div style="flex:58;background:#D7D9DB;color:#17181A">Aluminium 58</div><div style="flex:22;background:#F7F7F5;color:#17181A">White 22</div><div style="flex:18;background:#17181A;color:#F7F7F5">Graphite 18</div><div style="flex:2;background:#8B6CF6"></div></div>
+</div>
+<div class="sec" id="colour-contrast">
+  <div class="hd"><h2>Contrast</h2><p>Text pairs pass WCAG AA at body size. Violet is for joints and large display only, never for running text on metal.</p></div>
+  <div class="demo scroll"><table class="ct" style="width:100%;border-collapse:collapse"><thead><tr><th>Sample</th><th>Pair</th><th>Use</th><th style="text-align:right">Ratio</th></tr></thead><tbody id="ctb"></tbody></table></div>
+</div>
+<div class="sec" id="colour-retired">
+  <div class="hd"><h2>Retired</h2><p>The banner yellow and the violet glow on near-black go. They are the category default, and the yellow fought the violet for the same job.</p></div>
+  <div class="ret">
+    <div class="tile" style="padding:0;background:#0A0A0B"><img src="assets/now_products.webp" alt="Current product row: small renders in dark cards under a yellow banner" style="width:100%;display:block;opacity:.85"></div>
+    <div class="grid g2">
+      <div class="tile" style="background:#EDC646;color:#17181A;min-height:150px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-weight:500">Banner yellow</b><span class="m" style="font-size:12.5px">#EDC646 · retired</span></div>
+      <div class="tile" style="background:radial-gradient(circle at 50% 60%,rgba(169,139,255,.55),transparent 60%),#0A0A0B;color:#EFEDF5;min-height:150px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-weight:500">Violet glow on black</b><span class="m" style="font-size:12.5px">#A98BFF on #0A0A0B · retired</span></div>
+      <div class="tile" style="grid-column:1/-1;background:var(--alu);color:var(--gr);display:flex;align-items:center;gap:14px"><span class="jt" style="font-size:64px"></span><span>Violet survives as #8B6CF6, a touch deeper so it reads as anodised metal on light grounds.</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 05 TYPE ============ -->
+<section class="ch" id="type" data-title="Typography" data-th="#17181A">
+<style>
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tf .cd{border-radius:14px;padding:clamp(20px,2.6vw,32px);min-height:480px;display:flex;flex-direction:column;gap:20px}
+.tf .lt{background:#D7D9DB;color:#17181A}.tf .dk{background:#17181A;color:#F7F7F5}
+.tf .top{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;opacity:.6}
+.tf .nm{font-size:clamp(46px,5.6vw,84px);letter-spacing:-.045em;line-height:.95;font-weight:500}
+.tf .dk .nm{font-family:"Geist Mono",monospace;font-weight:400;letter-spacing:-.04em;font-size:clamp(38px,4.6vw,68px)}
+.tf .gl{font-size:clamp(17px,1.8vw,22px);line-height:1.4;opacity:.8;overflow-wrap:anywhere}
+.tf .wt{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid currentColor}
+.tf .wt div{padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.tf .wt .m{font-size:12px;opacity:.6}
+.tf .wt b{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;line-height:1.1}
+.ramp{display:flex;flex-direction:column}
+.ramp .rw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.ramp .rw:last-child{border-bottom:1px solid var(--line)}
+.ramp .k b{display:block;font-weight:500;font-size:15px}
+.ramp .k span{display:block;font-family:"Geist Mono",monospace;font-size:12px;color:var(--mute);margin-top:4px}
+.ramp .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;letter-spacing:-.03em}
+.use{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+.use .cd{border-radius:14px;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column}
+.use .pg{background:#F7F7F5;color:#17181A;box-shadow:inset 0 0 0 1px rgba(23,24,26,.08)}
+.use .pg h3{font-size:clamp(34px,4vw,56px);letter-spacing:-.04em;line-height:.98;margin:18px 0 0}
+.use .pg h3 span{color:#8E9196}
+.use .pg p{font-size:17px;line-height:1.55;max-width:44ch;margin:18px 0 26px;color:#3c3f44}
+.use .pc{background:#D7D9DB;color:#17181A;gap:14px}
+.use .pc img{width:70%;align-self:center;margin:4px 0 6px}
+.use .pc .nmx{font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;font-weight:500;line-height:1}
+.use .pc p{margin:0;font-size:15.5px;color:#3c3f44;max-width:36ch}
+.use .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(23,24,26,.25);margin-top:auto}
+.use .row div{padding-top:10px}.use .row .m{display:block;white-space:nowrap}
+.use .row .lb{font-size:11.5px;color:#55585d}.use .row .vl{font-size:13.5px}
+.tag{font-family:"Geist Mono",monospace;font-size:12.5px;color:#55585d}
+.tt{display:flex;flex-direction:column;gap:10px}
+.tt label{font-size:13px;color:var(--mute)}
+.tt input{font:inherit;font-size:16px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 16px}
+.tt .out2{background:#D7D9DB;color:#17181A;border-radius:14px;padding:clamp(22px,4vw,48px);font-size:clamp(36px,6vw,84px);letter-spacing:-.045em;line-height:.98;min-height:280px;display:flex;align-items:flex-end;font-weight:500}
+.tt .out2 span{color:#8E9196}
+.ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}
+.ds div{border-top:1px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.ds .lb{font-family:"Geist Mono",monospace;font-size:12px;color:var(--mute)}
+.ds .vl{font-family:"Geist Mono",monospace;font-size:clamp(15px,1.4vw,18px);white-space:nowrap}
+.dr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.dr .tile{display:flex;flex-direction:column;gap:12px;background:var(--soft)}
+.dr h4{margin:0;font-size:15px;font-weight:500}
+.dr .ex{display:flex;flex-direction:column;gap:6px;font-family:"Geist Mono",monospace;font-size:14px}
+.dr .ex span{display:flex;gap:8px;align-items:center}
+.dr .ex span::before{content:"";width:10px;height:10px;border-radius:50%;flex:none}
+.dr .y::before{background:#2E8B57}.dr .n::before{background:#D93A2B}
+.dr .n{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(217,58,43,.6)}
+@media(max-width:760px){.tf,.use{grid-template-columns:1fr}.tf .cd{min-height:0}.ramp .rw{grid-template-columns:1fr;gap:6px}.ds{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.dr{grid-template-columns:1fr}}
+</style>
+<div class="ban dk">
+  <div class="bt"><span class="n m">05</span><p>One grotesk for everything people read, one mono for everything machines measure. The logo stays its own drawing.</p><h1>Typography</h1></div>
+  <div class="bm" style="background:#232427"><span class="aa">Aa</span></div>
+</div>
+<div class="sec" id="type-families">
+  <div class="hd"><h2>Families</h2><p>Two families, each with one job. Host Grotesk carries everything people read; Geist Mono carries everything a machine measures. Both are free on Google Fonts and replace Space Grotesk, Manrope and IBM Plex Mono.</p></div>
+  <div class="tf">
+    <div class="cd lt"><div class="top m"><span>Primary</span><span>Headlines · body · names</span></div>
+      <div class="nm">Host Grotesk</div>
+      <div class="gl">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · co:act · 1 kHz</div>
+      <div class="wt"><div><span class="m">Regular 400</span><b style="font-weight:400">Hardware simple</b></div><div><span class="m">Medium 500</span><b style="font-weight:500">Hardware simple</b></div></div></div>
+    <div class="cd dk"><div class="top m"><span>Secondary</span><span>Specs · labels · code</span></div>
+      <div class="nm">Geist Mono</div>
+      <div class="gl m">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · µs · Mb/s · ±</div>
+      <div class="wt"><div><span class="m">Regular 400</span><b class="m" style="font-weight:400">1 kHz · &lt; 20 µs</b></div><div><span class="m">Medium 500</span><b class="m" style="font-weight:500">EtherCAT</b></div></div></div>
+  </div>
+</div>
+<div class="sec" id="type-scale">
+  <div class="hd"><h2>Scale</h2><p>Seven steps on a clear ratio. Headlines run tight, with negative tracking that grows with size; body text breathes at 155% and never runs past 70 characters a line.</p></div>
+  <div class="ramp">
+    <div class="rw"><div class="k"><b>Display</b><span>96 / 90 · −5%</span></div><div class="s" style="font-size:clamp(52px,7vw,96px);line-height:.94;letter-spacing:-.05em">One stack.</div></div>
+    <div class="rw"><div class="k"><b>H1</b><span>56 / 58 · −4%</span></div><div class="s" style="font-size:clamp(36px,4.6vw,56px);line-height:1.04;letter-spacing:-.04em">Hardware that composes.</div></div>
+    <div class="rw"><div class="k"><b>H2</b><span>36 / 40 · −3%</span></div><div class="s" style="font-size:clamp(28px,3vw,36px);line-height:1.1">Centralized real-time control</div></div>
+    <div class="rw"><div class="k"><b>H3</b><span>24 / 30 · −2%</span></div><div class="s" style="font-size:24px;line-height:1.25;letter-spacing:-.02em">One bus. One clock. One API.</div></div>
+    <div class="rw"><div class="k"><b>Body</b><span>17 / 26 · 0</span></div><div style="font-size:17px;line-height:1.55;max-width:62ch">Deterministic sub-millisecond loops running on real-time Linux, coordinating every device on the robot.</div></div>
+    <div class="rw"><div class="k"><b>Small</b><span>14 / 20 · 0</span></div><div style="font-size:14px;line-height:1.45;color:var(--mute);max-width:62ch">Designed, built and tested in Prilly, Switzerland.</div></div>
+    <div class="rw"><div class="k"><b>Spec</b><span>Mono 13 / 20 · 0</span></div><div class="m" style="font-size:13px">EtherCAT · 100 Mb/s · distributed clocks</div></div>
+  </div>
+</div>
+<div class="sec" id="type-use">
+  <div class="hd"><h2>In use</h2><p>The two families together: a page section and a product card. Grotesk leads, mono labels the numbers, and nothing else is needed.</p></div>
+  <div class="use">
+    <div class="cd pg"><span class="tag">co:system · early 2027</span><h3>Robots, <span>snapped together.</span></h3><p>A unified EtherCAT architecture, a real-time control API and modular hardware designed to snap together. Build and iterate at software speed.</p>
+      <div class="row"><div><span class="m lb">bus</span><span class="m vl">EtherCAT</span></div><div><span class="m lb">loop</span><span class="m vl">1 kHz</span></div><div><span class="m lb">jitter</span><span class="m vl">&lt; 20 µs</span></div></div></div>
+    <div class="cd pc"><span class="tag">Motion line</span><img src="assets/coact.webp" alt="co:act actuator"><div class="nmx">co<span class="jt"></span>act</div><p>The actuator every leg and arm is built from.</p>
+      <div class="row"><div><span class="m lb">bus</span><span class="m vl">EtherCAT</span></div><div><span class="m lb">mode</span><span class="m vl">impedance</span></div><div><span class="m lb">status</span><span class="m vl">2027</span></div></div></div>
+  </div>
+</div>
+<div class="sec" id="type-twotone">
+  <div class="hd"><h2>Two-tone headlines</h2><p>One sentence, two tones. The first clause states the fact in graphite, the rest carries the meaning in grey, at the same size and weight. The tone switches at the first comma or full stop.</p></div>
+  <div class="tt">
+    <label for="ttIn">Type a headline to try it</label>
+    <input id="ttIn" value="Robots, snapped together." maxlength="70">
+    <div class="out2" id="ttOut"></div>
+  </div>
+</div>
+<div class="sec" id="type-specs">
+  <div class="hd"><h2>Spec lines</h2><p>Numbers are part of the brand. Set them in mono, lowercase label above, value below, under a hairline. Middle dots separate values; units keep their space and never wrap.</p></div>
+  <div class="ds">
+    <div><span class="lb">bus</span><span class="vl">EtherCAT · 100 Mb/s</span></div>
+    <div><span class="lb">loop</span><span class="vl">1 kHz typ.</span></div>
+    <div><span class="lb">jitter</span><span class="vl">&lt; 20 µs</span></div>
+    <div><span class="lb">made in</span><span class="vl">Prilly · CH</span></div>
+  </div>
+  <div class="dr">
+    <div class="tile"><h4>Units keep a space</h4><div class="ex"><span class="y">1 kHz</span><span class="n">1kHz</span></div></div>
+    <div class="tile"><h4>Middle dots separate</h4><div class="ex"><span class="y">EtherCAT · 100 Mb/s</span><span class="n">EtherCAT | 100Mb/s</span></div></div>
+    <div class="tile"><h4>Labels stay lowercase</h4><div class="ex"><span class="y">loop</span><span class="n">LOOP:</span></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 06 IMAGERY ============ -->
+<section class="ch" id="imagery" data-title="Hardware imagery" data-th="#D7D9DB">
+<style>
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gal .tile{background:var(--alu);min-height:clamp(260px,30vw,420px);display:grid;place-items:center;color:var(--gr)}
+.gal img{width:78%;height:auto;max-height:90%;object-fit:contain}
+.gal .cap{position:absolute;left:14px;bottom:10px;color:#55585d}
+.dodo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dodo figure{margin:0}
+.dodo .im{border-radius:12px;aspect-ratio:4/3;overflow:hidden;background:center/cover;display:grid;place-items:center}
+.dodo figcaption{font-size:13px;margin-top:8px;display:flex;gap:6px;align-items:center}
+.dodo figcaption::before{content:"";width:12px;height:12px;border-radius:50%;flex:none}
+.dodo .y::before{background:#2E8B57}.dodo .n::before{background:#D93A2B}
+.ppl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.ppl img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;min-height:260px}
+.shot td,.shot th{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;vertical-align:top}
+.shot th{color:var(--mute);font-weight:400;font-size:13px;width:11em}
+@media(max-width:760px){.gal,.ppl{grid-template-columns:1fr}.dodo{grid-template-columns:1fr 1fr}}
+</style>
+<div class="ban">
+  <div class="bt"><span class="n m">06</span><p>The module is the hero. One per frame, at hero size, on light metal. co:power already ships as an exploded view; show it.</p><h1>Hardware<br>imagery</h1></div>
+  <div class="bm" style="background:#CDD0D3"><img class="ct" src="assets/copower.webp" alt=""></div>
+</div>
+<div class="sec" id="imagery-hero">
+  <div class="hd"><h2>One module, hero size</h2><p>Renders sit on aluminium with a soft contact shadow. Fill at least half the frame and keep the real colour of each part, anodised violet included.</p></div>
+  <div class="gal">
+    <figure class="fg"><div class="tile"><img src="assets/coact.webp" alt="co:act actuator render"></div><figcaption>co:act</figcaption></figure>
+    <figure class="fg"><div class="tile"><img src="assets/copower.webp" alt="co:power exploded stack render"></div><figcaption>co:power</figcaption></figure>
+    <figure class="fg"><div class="tile"><img src="assets/cosense.webp" alt="co:sense IMU render" style="width:62%"></div><figcaption>co:sense</figcaption></figure>
+    <figure class="fg"><div class="tile"><img src="assets/cobattery.webp" alt="co:battery pack render" style="width:70%"></div><figcaption>co:battery</figcaption></figure>
+  </div>
+</div>
+<div class="sec" id="imagery-dodont">
+  <div class="hd"><h2>Do and don't</h2><p>The hardware is beautiful. Anything that hides it, shrinks it or replaces it with an illustration is out.</p></div>
+  <div class="dodo">
+    <figure><div class="im" style="background:#D7D9DB"><img src="assets/coact.webp" alt="" style="width:70%"></div><figcaption class="y">Real render, light metal, room to breathe</figcaption></figure>
+    <figure><div class="im" style="background-image:url(assets/now_products.webp);background-size:250%;background-position:72% 48%"></div><figcaption class="n">Thumbnails in dark cards</figcaption></figure>
+    <figure><div class="im" style="background-image:url(assets/now_hero.webp);background-size:190%;background-position:50% 40%"></div><figcaption class="n">A pixel robot standing in for the product</figcaption></figure>
+  </div>
+</div>
+<div class="sec" id="imagery-people">
+  <div class="hd"><h2>People at the bench</h2><p>Context shots show the team and the workshop in daylight, unstaged. The coprod shirts do the branding; no overlays, no filters.</p></div>
+  <div class="ppl"><img src="assets/team.webp" alt="The coprod team in the Prilly workshop"><img src="assets/cnc.webp" alt="Two engineers in coprod shirts at the CNC bench"></div>
+</div>
+<div class="sec" id="imagery-blender">
+  <div class="hd"><h2>Render spec</h2><p>For new hero shots in Blender. Every module shot the same way, so any two can sit side by side and snap.</p></div>
+  <div class="demo scroll"><table class="shot" style="width:100%;border-collapse:collapse"><tbody>
+    <tr><th>Camera</th><td>85 mm, f/8, 15° down tilt, 30° yaw to show two faces and one connector side</td></tr>
+    <tr><th>Ground</th><td>Infinite cyclorama, flat #D7D9DB, roughness 0.6. Render a separate shadow pass</td></tr>
+    <tr><th>Light</th><td>Large soft key 45° left and above, white rim from back right, low fill. No coloured light, ever</td></tr>
+    <tr><th>Materials</th><td>Black anodised aluminium, roughness 0.35. Violet anodise #8B6CF6 only where the part is really violet</td></tr>
+    <tr><th>Framing</th><td>Module fills 55 to 65% of a square frame, connector face toward the next module in the set</td></tr>
+    <tr><th>Output</th><td>3000 × 3000 PNG with alpha, plus a 1600 px WebP on aluminium for web</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<!-- ============ 07 MOTION ============ -->
+<section class="ch" id="motion" data-title="Motion" data-th="#26282B">
+<style>
+.player{background:#17181A;border-radius:14px;min-height:clamp(300px,36vw,460px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,18px);color:#F7F7F5}
+.player img{width:clamp(110px,18vw,230px);height:auto}
+.player .jt{font-size:clamp(100px,14vw,180px);margin-bottom:0}
+.player .lbl{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;opacity:0}
+.player.run .a{animation:inL .6s var(--ease) both}
+.player.run .b{animation:inR .6s var(--ease) both}
+.player.run .jt::before,.player.run .jt::after{animation:pop .12s linear .6s both}
+.player.run .lbl{animation:fd .3s var(--ease) .76s both}
+@keyframes inL{from{transform:translateX(-60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes inR{from{transform:translateX(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.replay{position:absolute;right:14px;top:14px;background:#2A2C2F;color:#F7F7F5;border:0;border-radius:999px;height:40px;padding:0 16px;cursor:pointer;font-size:13.5px;transition:background .15s}
+.replay:hover{background:#3A3C40}
+.ez{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.ez svg{width:100%;height:auto;display:block}
+.rl .tile{min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.rl h3{font-size:20px}
+.rl p{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:760px){.ez{grid-template-columns:1fr}}
+</style>
+<div class="ban dk">
+  <div class="bt"><span class="n m">07</span><p>Things travel and snap. They never morph, spin or glow. One ease for everything.</p><h1>Motion</h1></div>
+  <div class="bm" style="background:#232427"><div class="mm"><img src="assets/cosense.webp" alt=""><span class="jt"></span><img src="assets/coact.webp" alt=""></div></div>
+</div>
+<div class="sec" id="motion-snap">
+  <div class="hd"><h2>The snap</h2><p>Two modules slide in from the edges and stop 2c apart. The joint appears between them, then the name follows. 0.6 s travel, 0.12 s joint, one ease.</p></div>
+  <div class="player" id="player">
+    <img class="a" src="assets/cosense.webp" alt="co:sense">
+    <span class="jt"></span>
+    <img class="b" src="assets/coact.webp" alt="co:act">
+    <div class="lbl">co:sense <span style="color:#8E9196">snaps to</span> co:act</div>
+    <button class="replay" id="replay">Replay</button>
+  </div>
+</div>
+<div class="sec" id="motion-ease">
+  <div class="hd"><h2>One ease</h2><p>cubic-bezier(0.2, 0.8, 0.2, 1). Fast out of the start, long soft landing, like a module seating on its contacts. 240 ms for interface, 600 ms for hardware.</p></div>
+  <div class="ez">
+    <div class="demo" style="background:var(--wh);color:var(--gr)"><svg viewBox="-20 -20 240 240" aria-label="Easing curve"><path d="M0 200H200V0" fill="none" stroke="#C9CCCF"/><path d="M0 200 C40 40 40 0 200 0" fill="none" stroke="#17181A" stroke-width="3"/><line x1="0" y1="200" x2="40" y2="40" stroke="#8E9196" stroke-dasharray="3 3"/><line x1="200" y1="0" x2="40" y2="0" stroke="#8E9196" stroke-dasharray="3 3"/><rect x="36" y="36" width="8" height="8" rx="1.8" fill="#8B6CF6"/><rect x="36" y="-4" width="8" height="8" rx="1.8" fill="#8B6CF6"/></svg></div>
+    <div class="demo spl" style="border:0;align-content:start">
+      <div><span class="k m">curve</span><span class="m">cubic-bezier(0.2, 0.8, 0.2, 1)</span></div>
+      <div><span class="k m">interface</span><span class="m">240 ms</span></div>
+      <div><span class="k m">hardware travel</span><span class="m">600 ms</span></div>
+      <div><span class="k m">joint appears</span><span class="m">120 ms, linear</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec" id="motion-rules">
+  <div class="hd"><h2>Rules</h2><p>Motion explains how parts connect. If a movement does not show a connection, cut it.</p></div>
+  <div class="grid g3 rl">
+    <div class="tile"><h3>Travel, then snap</h3><p>Modules move on straight lines and stop. No bounce, no overshoot, no spin.</p></div>
+    <div class="tile"><h3>Buttons stay put</h3><p>On hover a button changes fill only. It never lifts, slides or follows the cursor.</p></div>
+    <div class="tile"><h3>The logo holds still</h3><p>It fades in and out at most. The joint carries the motion, never the logo.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 08 APPLICATIONS ============ -->
+<section class="ch" id="applications" data-title="Applications" data-th="url(assets/team.webp)">
+<style>
+.hero{background:var(--alu);color:var(--gr);border-radius:14px;aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden}
+.hero .nv{position:absolute;left:3.5cqw;right:3.5cqw;top:3cqw;display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.hero .nv svg{height:1.9cqw;width:auto}
+.hero .nv nav{display:flex;gap:4cqw;font-size:1.1cqw;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.hero .nv b{font-weight:400;background:#17181A;color:#F7F7F5;border-radius:999px;padding:1cqw 2cqw;font-size:1.1cqw}
+.hero h2{position:absolute;left:3.5cqw;top:15cqw;font-size:6.6cqw;letter-spacing:-.05em;line-height:.92}
+.hero h2 span{color:#8E9196}
+.hero .sub{position:absolute;left:3.6cqw;top:37cqw;font-size:1.4cqw;line-height:1.5;opacity:.75}
+.hero .mods{position:absolute;right:3cqw;top:11cqw;height:33cqw;display:flex;align-items:center;gap:1cqw}
+.hero .mods .jt{font-size:8cqw}
+.hero .sp{position:absolute;left:3.5cqw;right:3.5cqw;bottom:3cqw;border-top:1px solid rgba(23,24,26,.15);padding-top:1.6cqw;display:flex;justify-content:space-between;font-size:1cqw;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.post{border-radius:14px;overflow:hidden;position:relative;container-type:inline-size}
+.post .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;justify-content:space-between}
+.post h3{font-size:13cqw;letter-spacing:-.05em;line-height:.95}
+.post .m{font-size:3.4cqw;opacity:.7}
+.post svg.lo{height:5cqw;width:auto}
+@media(max-width:760px){.apps{grid-template-columns:1fr}}
+</style>
+<div class="ban dk">
+  <div class="bt"><span class="n m">08</span><p>The system at work: the homepage, a launch poster, the hiring post and the shop tile for co:system's early 2027 launch.</p><h1>Applications</h1></div>
+  <div class="bm" style="background:url(assets/team.webp) center 30%/cover"></div>
+</div>
+<div class="sec" id="app-site">
+  <div class="hd"><h2>Homepage hero</h2><p>Light metal, a two-tone line and two real modules joined by the joint. The pre-order lives in the nav; no banner competes with it.</p></div>
+  <div class="hero">
+    <div class="nv"><span data-logo="lockup"></span><nav><span>Products</span><span>System</span><span>Careers</span><span>Community</span></nav><b class="m">Pre-order co:sense</b></div>
+    <h2>Robots,<br><span>snapped<br>together.</span></h2>
+    <div class="sub m">One bus. One clock. One API.<br>co:system ships early 2027.</div>
+    <div class="mods"><img src="assets/cosense.webp" alt="" style="height:38%"><span class="jt"></span><img src="assets/coact.webp" alt="" style="height:100%"></div>
+    <div class="sp m"><span>EtherCAT · 100 Mb/s</span><span>Loop · 1 kHz</span><span>Jitter · &lt; 20 µs</span><span>Designed in Prilly, CH</span></div>
+  </div>
+</div>
+<div class="sec" id="app-social">
+  <div class="hd"><h2>Poster, hiring, shop</h2><p>One module or one message per frame. The lockup signs off at the bottom, the joint appears only where two things connect.</p></div>
+  <div class="apps">
+    <div class="post" style="background:#17181A;color:#F7F7F5;aspect-ratio:4/5"><div class="in"><h3>co<span class="jt"></span>act</h3><img src="assets/coact.webp" alt="co:act on graphite" style="width:86%;align-self:center"><div style="display:flex;justify-content:space-between;align-items:flex-end"><span class="m">The motion module</span><span class="m">co:system · early 2027</span></div></div></div>
+    <div class="post" style="background:#D7D9DB;color:#17181A;aspect-ratio:4/5"><div class="in"><span class="m">coprod is hiring</span><div><img src="assets/cnc.webp" alt="" style="width:100%;border-radius:2.4cqw;display:block;margin-bottom:6cqw"><h3>Brand <span style="color:#8E9196">and marketing.</span></h3></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="m">Prilly, CH · coprod.co/careers</span><span data-logo="symbol" class="lo-s" style="height:7cqw;display:block"></span></div></div></div>
+    <div class="post" style="background:#F7F7F5;color:#17181A;aspect-ratio:4/5"><div class="in"><div style="display:flex;justify-content:space-between"><span class="m">Pre-order</span><span class="m">IMU · AHRS</span></div><img src="assets/cosense.webp" alt="co:sense" style="width:70%;align-self:center"><div><h3 style="font-size:11cqw">co<span class="jt"></span>sense</h3><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4cqw"><span class="m">One bus. One clock.</span><span style="background:#17181A;color:#F7F7F5;border-radius:999px;padding:2cqw 4cqw;font-size:3.4cqw">Pre-order</span></div></div></div></div>
+  </div>
+  <p class="cap" style="margin:14px 0 0">Layouts are proposals for direction B. Product facts come from coprod.co; poster and hiring copy are drafts.</p>
+</div>
+</section>
+
+</main>
+</div>
+
+<style>
+.crumb{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:5px;box-shadow:0 8px 30px rgba(0,0,0,.12),0 0 0 1px var(--line);font-size:13.5px;white-space:nowrap}
+.crumb button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.crumb button:hover{background:var(--line)}
+.crumb .t{display:flex;align-items:center;gap:8px;padding:0 10px}
+.crumb .t i{width:20px;height:20px;border-radius:6px;background:var(--alu) center/cover;display:block}
+.crumb .t span{color:var(--mute)}
+@media(min-width:901px){.crumb{left:calc(50% + 136px)}}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(10px);background:#17181A;color:#F7F7F5;border-radius:10px;padding:10px 14px;font-size:13.5px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:11}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<div class="crumb" aria-label="Chapter navigation">
+  <button id="prev" aria-label="Previous chapter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="t"><i id="cbTh"></i><span>coprod</span>/<b id="cbT" style="font-weight:500">Introduction</b></div>
+  <button id="next" aria-label="Next chapter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SYM = `<g transform="matrix(1.1334446,0,0,1.1334446,-105.31374,-125.29938)"><path d="m 151.0423,134.57785 h 6.10843 c 1.69509,0 3.05421,1.3744 3.05421,3.05422 v 131.33129 c 0,1.67982 -1.35912,3.05421 -3.05421,3.05421 h -21.37951 c -1.69509,0 -3.05422,-1.37439 -3.05422,-3.05421 V 152.90315 c 0,-10.10946 8.21584,-18.3253 18.3253,-18.3253 z"/><path d="m 246.10477,278.88956 h -3.43599 v 3.43599 c 0,-1.89361 1.54237,-3.43599 3.43599,-3.43599 z"/><path d="m 251.83142,278.88956 h -4.00102 c -2.84042,0 -5.16162,-2.30593 -5.16162,-5.16163 V 152.90315 c 0,-10.12473 -8.20057,-18.3253 -18.3253,-18.3253 h -6.10843 c -1.69509,0 -3.05422,1.3744 -3.05422,3.05422 v 136.09586 c 0,2.84043 -2.30593,5.16163 -5.16162,5.16163 H 108.28327 c -1.69509,0 -3.05421,1.3744 -3.05421,3.05422 v 6.10843 c 0,10.12472 8.20057,18.32529 18.32529,18.32529 h 88.57227 c 1.69509,0 3.05421,-1.37439 3.05421,-3.05421 v -19.2721 c 0,-2.84043 2.30593,-5.16163 5.16163,-5.16163 h 17.17996 c 2.84042,0 5.16163,2.30593 5.16163,5.16163 v 19.2721 c 0,1.69509 1.37439,3.05421 3.05421,3.05421 h 21.36424 c 1.69509,0 3.05422,-1.37439 3.05422,-3.05421 v -6.10843 c 0,-10.12473 -8.20057,-18.3253 -18.3253,-18.3253 z"/></g>`;
+const WM = `<g transform="matrix(1.1334446,0,0,1.1334446,-82.030366,-129.84737)"><path d="m 395.79039,267.06321 h -55.22102 c -1.40732,0 -2.94869,-0.16764 -4.55706,-0.50263 -1.60839,-0.33507 -3.25028,-0.83769 -4.82515,-1.57486 -1.57487,-0.73717 -3.11623,-1.60838 -4.55708,-2.74765 -1.44082,-1.10575 -2.74763,-2.47959 -3.85339,-4.05445 -1.10578,-1.57488 -2.01046,-3.41781 -2.68064,-5.52881 -0.67016,-2.11099 -1.00524,-4.45655 -1.00524,-7.10369 v -41.44925 c 0,-1.40733 0.16764,-2.94871 0.50263,-4.55707 0.33508,-1.60839 0.83769,-3.25026 1.57487,-4.82513 0.70366,-1.57487 1.64188,-3.11624 2.78116,-4.55708 1.13925,-1.44085 2.51308,-2.74766 4.08796,-3.85341 1.57486,-1.10576 3.4178,-2.01047 5.49529,-2.68063 2.07748,-0.67015 4.42305,-1.00523 7.07016,-1.00523 h 55.22101 v 15.31309 h -55.25452 c -2.01046,0 -3.51832,0.53614 -4.59056,1.57488 -1.07227,1.03873 -1.57489,2.64714 -1.57489,4.72461 v 41.34875 c 0,1.97696 0.53612,3.48482 1.60839,4.55706 1.07225,1.07227 2.61361,1.60839 4.55706,1.60839 h 55.22102 z"/><path d="m 644.45251,217.94062 c 0,3.48484 -0.43562,6.60107 -1.30681,9.34873 -0.87121,2.74762 -2.04399,5.1602 -3.51834,7.2712 -1.47436,2.111 -3.18325,3.88693 -5.09319,5.39476 -1.90995,1.50786 -3.92044,2.71415 -6.03144,3.65237 -2.11097,0.93822 -4.22197,1.64187 -6.36649,2.04399 -2.1445,0.43559 -4.15499,0.63665 -6.03143,0.63665 h -44.76655 l -3.75288,-15.31312 h 48.51943 c 1.97698,-0.16742 3.7529,-0.56963 5.32778,-1.20627 1.57486,-0.63665 2.94868,-1.50786 4.08796,-2.61363 1.13925,-1.10575 2.01046,-2.41257 2.64711,-3.98744 0.63664,-1.57488 0.93821,-3.31727 0.93821,-5.26074 v -6.93613 c -0.20098,-1.90995 -0.60314,-3.68588 -1.23978,-5.29424 -0.63665,-1.60838 -1.47433,-2.98221 -2.5466,-4.12147 -1.07225,-1.13927 -2.37907,-2.04399 -3.92043,-2.68065 -1.54135,-0.63664 -3.28377,-0.97172 -5.29425,-0.97172 h -34.51313 c -2.04397,0 -3.58533,0.53614 -4.6576,1.57488 -1.07223,1.03873 -1.57487,2.58009 -1.57487,4.59058 v 62.96134 h -15.3131 v -62.96134 c 0,-3.92043 0.70366,-7.27123 2.14451,-10.01888 1.44083,-2.74763 3.21675,-4.95917 5.36125,-6.66806 2.14452,-1.67539 4.45656,-2.91518 6.96964,-3.68586 2.51309,-0.77068 4.82515,-1.13928 6.93615,-1.13928 h 34.61365 c 3.4513,0 6.56754,0.43561 9.31518,1.34032 2.74766,0.87121 5.16023,2.04397 7.27123,3.51832 2.111,1.47436 3.88691,3.18325 5.36127,5.0932 1.47435,1.90996 2.68064,3.92043 3.65236,6.03143 0.97172,2.11101 1.64188,4.22201 2.07749,6.36649 0.4356,2.14451 0.63665,4.15499 0.63665,6.03144 v 6.93613 z"/><path d="m 944.58274,231.74589 c 0,5.16023 -0.90472,9.88483 -2.68062,14.20735 -1.77592,4.32253 -4.25551,8.04189 -7.40525,11.15813 -3.14976,3.11624 -6.86914,5.56231 -11.19163,7.33821 -4.32253,1.77593 -9.01363,2.64714 -14.07333,2.64714 h -41.34875 c -1.10577,0 -2.111,-0.20099 -3.04921,-0.60314 -0.93822,-0.40209 -1.74243,-0.93822 -2.44609,-1.60837 -0.70366,-0.67017 -1.23979,-1.50787 -1.60837,-2.44609 -0.4021,-0.93822 -0.60314,-1.97696 -0.60314,-3.04922 v -69.02626 c 0,-1.07226 0.20098,-2.0775 0.60314,-3.01571 0.40208,-0.93822 0.93822,-1.77593 1.60837,-2.4796 0.67016,-0.70365 1.50787,-1.27329 2.44609,-1.64187 0.93821,-0.4021 1.97695,-0.60314 3.04921,-0.60314 h 41.34875 c 5.0597,0 9.7508,0.87119 14.07333,2.64711 4.32249,1.77592 8.04187,4.222 11.19163,7.33824 3.14974,3.11623 5.59581,6.8356 7.40525,11.19163 1.7759,4.32252 2.68062,9.04713 2.68062,14.17385 z m -15.31311,-13.80527 c 0,-2.98218 -0.46911,-5.72984 -1.44084,-8.17591 -0.97173,-2.4796 -2.31203,-4.59059 -4.08796,-6.33299 -1.77593,-1.74242 -3.88693,-3.11624 -6.33298,-4.05446 -2.44609,-0.93821 -5.16023,-1.44085 -8.14244,-1.44085 h -33.74244 v 53.81369 h 33.74244 c 2.98221,0 5.69635,-0.46911 8.14244,-1.44083 2.44605,-0.97173 4.55705,-2.31206 6.33298,-4.05445 1.77593,-1.74243 3.11623,-3.85342 4.08796,-6.29951 0.97173,-2.44605 1.44084,-5.19371 1.44084,-8.20942 v -13.77174 z"/><path d="m 712.84212,239.4527 c 1.87643,0 3.88692,-0.20098 6.03143,-0.63664 2.14451,-0.43562 4.25548,-1.13928 6.36649,-2.0775 2.111,-0.97172 4.12147,-2.17801 6.03143,-3.68586 1.90995,-1.50787 3.61885,-3.28377 5.0932,-5.39477 1.47435,-2.111 2.64713,-4.52357 3.51832,-7.27123 0.87121,-2.74765 1.30682,-5.86389 1.30682,-9.3487 v -9.78429 c 0,-1.87645 -0.33507,-3.92044 -0.97175,-6.06494 -0.63664,-2.1445 -1.70889,-4.15497 -3.18324,-6.03142 -1.47435,-1.87643 -3.38431,-3.4178 -5.72984,-4.65759 -2.34557,-1.23979 -5.22724,-1.84294 -8.64504,-1.84294 h -58.13621 c -1.10575,0 -2.11099,0.20099 -3.04921,0.60315 -0.93822,0.40208 -1.74242,0.93821 -2.44607,1.64188 -0.70369,0.70366 -1.2398,1.54136 -1.60838,2.47958 -0.40211,0.93822 -0.60315,1.94346 -0.60315,3.01571 v 76.73308 h 15.31311 v -69.12679 h 50.52991 c 0.30157,0 0.67015,0 1.03873,0.0669 0.36859,0.0671 0.7372,0.16763 1.07227,0.36861 0.33508,0.20098 0.60314,0.53611 0.83768,1.00522 0.23457,0.46911 0.33508,1.10575 0.33508,1.97696 v 9.65027 c 0,2.01049 -0.30157,3.78642 -0.93822,5.32778 -0.63665,1.54135 -1.50784,2.88167 -2.68063,3.98742 -1.17278,1.10577 -2.54658,1.97698 -4.12148,2.61363 -1.57487,0.63665 -3.35077,1.03874 -5.26072,1.20629 h -33.0723 c -0.83771,0 -1.54136,0.70366 -1.54136,1.54136 v 4.22198 l 42.92361,37.16026 h 23.65659 L 712.94265,239.5197 Z"/><rect x="522.38318" y="195.42331" width="15.078554" height="15.078554" rx="3.3507898" ry="3.3507898"/><rect x="522.38318" y="240.65895" width="15.078554" height="15.078554" rx="3.3507898" ry="3.3507898"/><path d="m 498.76016,196.9982 c -0.67016,-2.111 -1.57487,-3.95393 -2.68062,-5.52881 -1.10577,-1.57487 -2.41257,-2.94868 -3.85342,-4.05446 -1.44083,-1.10575 -2.98219,-2.04399 -4.55708,-2.74764 -1.57487,-0.70367 -3.18324,-1.23979 -4.82513,-1.57488 -1.64188,-0.33507 -3.14974,-0.50259 -4.55708,-0.50259 h -47.48069 c -2.64711,0 -4.99267,0.33507 -7.07016,1.00522 -2.07749,0.67015 -3.92042,1.57487 -5.49528,2.68062 -1.57488,1.10577 -2.94871,2.41258 -4.08796,3.85342 -1.13928,1.44083 -2.0775,2.98219 -2.78117,4.55708 -0.70367,1.57487 -1.23978,3.21675 -1.57488,4.82513 -0.33508,1.60837 -0.50261,3.14974 -0.50261,4.55708 v 41.44925 c 0,2.64714 0.33507,4.99267 1.00524,7.10369 0.67015,2.111 1.57486,3.95393 2.68064,5.5288 1.10574,1.57487 2.41257,2.94871 3.85339,4.05445 1.44085,1.10577 2.98221,2.04399 4.55707,2.74766 1.57488,0.70365 3.18325,1.23978 4.82513,1.57486 1.64191,0.33507 3.14977,0.50263 4.55709,0.50263 h 47.48068 c 2.64714,0 4.99268,-0.33507 7.07018,-1.00525 2.0775,-0.67016 3.92043,-1.57488 5.4953,-2.68063 1.57487,-1.10576 2.94868,-2.41257 4.08795,-3.85342 1.13926,-1.44082 2.07749,-2.98218 2.78117,-4.55706 0.70365,-1.57486 1.23979,-3.21676 1.57486,-4.82514 0.33508,-1.60838 0.50261,-3.14974 0.50261,-4.55709 v -41.44925 c 0,-2.64714 -0.33508,-4.99267 -1.00523,-7.10367 z m -14.30787,48.45241 c 0,2.0775 -0.53613,3.65238 -1.57487,4.72461 -1.03873,1.07227 -2.58011,1.57488 -4.59059,1.57488 h -47.48069 c -1.97696,0 -3.48481,-0.53612 -4.55708,-1.60839 -1.07225,-1.07224 -1.60837,-2.6136 -1.60837,-4.55706 V 204.2359 c 0,-2.07747 0.53612,-3.65235 1.57486,-4.72461 1.03877,-1.07224 2.58013,-1.57488 4.59059,-1.57488 h 47.48069 c 1.97698,0 3.48481,0.53614 4.55708,1.60839 1.07225,1.07225 1.60838,2.61363 1.60838,4.55707 z"/><path d="m 844.15956,196.9982 c -0.67015,-2.111 -1.57486,-3.95393 -2.68061,-5.52881 -1.10578,-1.57487 -2.41259,-2.94868 -3.85342,-4.05446 -1.44083,-1.10575 -2.9822,-2.04399 -4.55706,-2.74764 -1.57488,-0.70367 -3.18327,-1.23979 -4.82516,-1.57488 -1.64187,-0.33507 -3.14973,-0.50259 -4.55707,-0.50259 h -47.4807 c -2.64711,0 -4.99267,0.33507 -7.07014,1.00522 -2.0775,0.67015 -3.92044,1.57487 -5.49531,2.68062 -1.57486,1.10577 -2.9487,2.41258 -4.08795,3.85342 -1.13928,1.44083 -2.0775,2.98219 -2.78117,4.55708 -0.70365,1.57487 -1.23979,3.21675 -1.57486,4.82513 -0.33508,1.60837 -0.50263,3.14974 -0.50263,4.55708 v 41.44925 c 0,2.64714 0.33508,4.99267 1.00524,7.10369 0.67017,2.111 1.57486,3.95393 2.68063,5.5288 1.10578,1.57487 2.41257,2.94871 3.8534,4.05445 1.44085,1.10577 2.98221,2.04399 4.55709,2.74766 1.57486,0.70365 3.18324,1.23978 4.82514,1.57486 1.64188,0.33507 3.14974,0.50263 4.55706,0.50263 h 47.48069 c 2.64714,0 4.99268,-0.33507 7.07017,-1.00525 2.0775,-0.67016 3.92043,-1.57488 5.49531,-2.68063 1.57486,-1.10576 2.94868,-2.41257 4.08796,-3.85342 1.13927,-1.44082 2.07749,-2.98218 2.78115,-4.55706 0.70366,-1.57486 1.23978,-3.21676 1.57487,-4.82514 0.33508,-1.60838 0.50262,-3.14974 0.50262,-4.55709 v -41.44925 c 0,-2.64714 -0.33507,-4.99267 -1.00525,-7.10367 z m -14.30787,48.45241 c 0,2.0775 -0.53611,3.65238 -1.57486,4.72461 -1.03874,1.07227 -2.5801,1.57488 -4.59059,1.57488 h -47.4807 c -1.97696,0 -3.48481,-0.53612 -4.55706,-1.60839 -1.07226,-1.07224 -1.60837,-2.6136 -1.60837,-4.55706 V 204.2359 c 0,-2.07747 0.53611,-3.65235 1.57487,-4.72461 1.03874,-1.07224 2.5801,-1.57488 4.59056,-1.57488 h 47.4807 c 1.97697,0 3.48484,0.53614 4.55707,1.60839 1.07227,1.07225 1.60838,2.61363 1.60838,4.55707 z"/></g>`;
+const VB = {lockup:'13.96 27.24 974.64 194.72', symbol:'13.96 27.24 186.93 194.72', wordmark:'279.64 77.07 708.96 95.86'};
+const logo = (k, attrs='') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB[k]}" fill="currentColor" role="img" aria-label="coprod ${k}" ${attrs}>${k!=='wordmark'?SYM:''}${k!=='symbol'?WM:''}</svg>`;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const toast = t => { const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, EASE='cubic-bezier(.2,.8,.2,1)';
+const anim = (el, kf, o={}) => (RM || !el || !el.animate) ? null : el.animate(kf, {easing:EASE, ...o});
+// swap a label in place: only the words that change move
+const morph = async (el, txt) => { if (!el) return; const a = anim(el, [{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-4px)'}], {duration:140, fill:'forwards'}); if (a) await a.finished; el.textContent = txt; if (a) a.cancel(); anim(el, [{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}], {duration:220}); };
+const copy = (txt, label, done='Copied') => { const back = label ? label.textContent : ''; const ok = () => { if (label) { morph(label, done); clearTimeout(label._t); label._t = setTimeout(()=>morph(label, back), 1400); } else toast(done); };
+ try { navigator.clipboard.writeText(txt).then(ok, ()=>toast('Copy was blocked by the browser')); } catch(e){ toast('Copy was blocked by the browser'); } };
+// segmented controls: a thumb slides to the chosen option
+const seg = p => { if (!p) return; let th = p.querySelector('.th2'); if (!th) { th = document.createElement('span'); th.className='th2'; p.prepend(th); p.classList.add('seg'); } const b = p.querySelector('button[aria-pressed=true]'); if (!b || !b.offsetWidth) return; th.style.width = b.offsetWidth+'px'; th.style.transform = `translateX(${b.offsetLeft}px)`; };
+const segAll = () => $$('.pill.seg').forEach(seg);
+
+// logos in place
+$('#sideLogo').innerHTML = logo('lockup');
+$$('[data-logo]').forEach(e => { e.innerHTML = logo(e.dataset.logo, 'style="width:100%;height:100%;display:block"'); });
+
+// family
+const FAM = [['cosense','co:sense','IMU · AHRS · on pre-order'],['coact','co:act','Actuator · the motion line'],['copower','co:power','Modular power stack'],['cobattery','co:battery','Battery pack']];
+$('#famGrid').innerHTML = FAM.map(([f,n,d])=>`<div class="tile"><img src="assets/${f}.webp" alt="${n} render"><b>co<span class="jt"></span>${n.slice(3)}</b><span class="m">${d}</span></div>`).join('');
+
+// construction
+const c = 17.09, L = {x:13.96,y:27.24,w:974.64,h:194.72};
+let gl=''; for(let x=L.x;x<=L.x+L.w+0.1;x+=c) gl+=`<line x1="${x}" y1="${L.y-3*c}" x2="${x}" y2="${L.y+L.h+3*c}"/>`; for(let y=L.y;y<=L.y+L.h+0.1;y+=c) gl+=`<line x1="${L.x-3*c}" y1="${y}" x2="${L.x+L.w+3*c}" y2="${y}"/>`;
+const VI='#8B6CF6';
+$('#cons').innerHTML = `<svg viewBox="-60 -50 1120 350" aria-label="Logo construction">
+ <g class="ly" data-l="grid" style="opacity:0" stroke="#17181A" stroke-opacity=".12" stroke-width=".8">${gl}</g>
+ <g class="ly" data-l="clear" style="opacity:0"><rect x="${L.x-3*c}" y="${L.y-3*c}" width="${L.w+6*c}" height="${L.h+6*c}" fill="${VI}" fill-opacity=".07" stroke="${VI}" stroke-dasharray="6 5"/><text x="${L.x-3*c+8}" y="${L.y-3*c+22}" font-size="15" fill="${VI}" font-family="Geist Mono">3c clearspace</text></g>
+ ${SYM}${WM}
+ <g class="ly" data-l="geo" fill="none" stroke="${VI}" stroke-width="1.4">
+  <line x1="-40" y1="77.07" x2="1040" y2="77.07" stroke-dasharray="4 4"/><line x1="-40" y1="172.93" x2="1040" y2="172.93" stroke-dasharray="4 4"/>
+  <line x1="-40" y1="27.24" x2="230" y2="27.24" stroke-dasharray="4 4"/><line x1="-40" y1="221.96" x2="230" y2="221.96" stroke-dasharray="4 4"/>
+  <rect x="510.06" y="91.65" width="17.09" height="17.09"/><rect x="510.06" y="142.93" width="17.09" height="17.09"/>
+  <g fill="${VI}" stroke="none" font-family="Geist Mono" font-size="15"><text x="534" y="105">c</text><text x="534" y="130">2c</text><text x="534" y="156">c</text>
+  <text x="1000" y="70" text-anchor="end">cap</text><text x="-40" y="20">symbol = 2 × cap</text><text x="-40" y="243">baseline</text></g>
+ </g></svg>`;
+const consSync = () => $$('#cons .ly').forEach(g => { const on = $(`[data-ly="${g.dataset.l}"]`).getAttribute('aria-pressed')==='true'; g.style.opacity = on?1:0; g.style.clipPath = on ? 'inset(-10% -10% -10% -10%)' : 'inset(-10% 110% -10% -10%)'; });
+$$('[data-ly]').forEach(b => b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'); consSync(); }); consSync();
+
+// logo tiles
+$$('[data-copy]').forEach(b => b.onclick = () => copy(logo(b.dataset.copy).replace(' role="img"',''), b.querySelector('.cp'), 'Copied'));
+$$('.lg .tile').forEach(t => t.style.transition = 'background .35s cubic-bezier(.2,.8,.2,1), color .35s cubic-bezier(.2,.8,.2,1)');
+seg($('[data-lg]').parentElement);
+$$('[data-lg]').forEach(b => b.onclick = () => { $$('[data-lg]').forEach(x=>x.setAttribute('aria-pressed', x===b)); seg(b.parentElement); $$('.lg .tile').forEach(t=>t.classList.toggle('gr', b.dataset.lg==='gr')); });
+
+// playground
+const GR = [['#D7D9DB',0,0],['#F7F7F5',0,0],['#17181A',1,0],['#8B6CF6',1,0],['assets/imu.webp',1,1],['assets/team.webp',1,1],['assets/cnc.webp',1,1],['assets/brick.webp',0,1]];
+let pg = {g:0, k:'lockup', s:50, img:null, imgDk:1};
+const stage = $('#stage'); stage.innerHTML = '<div class="lw"></div>';
+// photos get a soft scrim behind the logo so it never fights the picture
+const ground = (src, dk, photo) => photo ? `radial-gradient(ellipse 60% 55% at 50% 50%, ${dk?'rgba(10,10,11,.55)':'rgba(231,233,235,.7)'}, ${dk?'rgba(10,10,11,.12)':'rgba(231,233,235,.1)'} 70%, rgba(0,0,0,0)), url(${src}) center/cover` : src;
+const setGround = () => { const [src,dk,photo] = pg.img ? [pg.img, pg.imgDk, 1] : GR[pg.g]; const l = document.createElement('div'); l.className='lay'; l.style.background = ground(src,dk,photo); stage.insertBefore(l, stage.querySelector('.lw')); const a = anim(l, [{opacity:0},{opacity:1}], {duration:320}); const old = [...stage.querySelectorAll('.lay')].slice(0,-1); const clean = () => old.forEach(o=>o.remove()); a ? a.finished.then(clean) : clean(); stage.style.color = dk?'#F7F7F5':'#17181A'; };
+const setLogo = () => { const w = stage.querySelector('.lw'); w.innerHTML = logo(pg.k); anim(w.firstChild, [{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}], {duration:260}); };
+const setSize = () => { stage.style.setProperty('--s', (pg.k==='symbol'? pg.s*0.4 : pg.s)+'%'); $('#szv').textContent = pg.s+'%'; };
+$('#sw').innerHTML = GR.map(([bg,,ph],i)=>`<button aria-label="Ground ${i+1}" aria-pressed="${i===0}" style="background:${ph?`url(${bg}) center/cover`:bg}"></button>`).join('');
+$$('#sw button').forEach((b,i) => b.onclick = () => { if (pg.g===i && !pg.img) return; pg.g=i; pg.img=null; $$('#sw button').forEach(x=>x.setAttribute('aria-pressed', x===b)); setGround(); });
+seg($('#pgKind'));
+$$('#pgKind button').forEach(b => b.onclick = () => { if (pg.k===b.dataset.k) return; pg.k=b.dataset.k; $$('#pgKind button').forEach(x=>x.setAttribute('aria-pressed', x===b)); seg($('#pgKind')); setSize(); setLogo(); });
+$('#sz').oninput = e => { pg.s = +e.target.value; setSize(); };
+// a dropped photo is measured, so the logo picks graphite or white by itself
+const useFile = f => { if (!f || !f.type.startsWith('image/')) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { let dk = 1; try { const cv = document.createElement('canvas'); cv.width = cv.height = 24; const x = cv.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(6,6,12,12).data; let s = 0; for (let i=0;i<d.length;i+=4) s += (.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255; dk = (s/(d.length/4)) < .6 ? 1 : 0; } catch(e){} pg.img = r.result; pg.imgDk = dk; $$('#sw button').forEach(x=>x.setAttribute('aria-pressed', false)); setGround(); }; im.src = r.result; }; r.readAsDataURL(f); };
+$('#file').onchange = e => useFile(e.target.files[0]);
+const dl = $('#dropL'); dl.ondragover = e => e.preventDefault(); dl.ondrop = e => { e.preventDefault(); useFile(e.dataTransfer.files[0]); };
+setGround(); setSize(); setLogo();
+
+// sizes
+$('#msL').innerHTML = [240,160,96].map(w=>`<div><span style="width:${w}px;display:block">${logo('lockup','style="width:100%;height:auto;display:block"')}</span><span class="cap m">${w} px${w===96?', minimum':''}</span></div>`).join('');
+$('#msS').innerHTML = [48,32,16].map(w=>`<div><span style="height:${w}px;display:block">${logo('symbol','style="height:100%;width:auto;display:block"')}</span><span class="cap m">${w} px</span></div>`).join('') + `<div><span style="height:40px;display:block;filter:blur(3px)">${logo('symbol','style="height:100%;width:auto;display:block"')}</span><span class="cap m">from 5 m</span></div>`;
+
+// logo colours
+const CL = [['#D7D9DB','#17181A','Aluminium'],['#F7F7F5','#17181A','White'],['#17181A','#F7F7F5','Graphite'],['#8B6CF6','#F7F7F5','Violet'],['radial-gradient(ellipse 60% 55% at 50% 50%,rgba(10,10,11,.5),rgba(10,10,11,0)),url(assets/team.webp)','#F7F7F5','Photography'],['url(assets/copower.webp) center/60% no-repeat,#D7D9DB','#17181A','Hardware']];
+$('#cl').innerHTML = CL.map(([bg,fg,n])=>`<figure><div class="sw2" style="background:${bg.includes('team.webp')?bg+' center 6%/cover':bg};color:${fg}">${n==='Hardware'?'':logo('lockup')}</div><figcaption>${n}${n==='Hardware'?': never put the logo on a render':''}</figcaption></figure>`).join('');
+
+// misuse
+const MIS = [
+ ['transform:scaleX(1.45)','Don’t stretch it'],
+ ['transform:rotate(-12deg)','Don’t rotate it'],
+ ['fill:none;stroke:#17181A;stroke-width:3','Don’t outline it'],
+ ['','Don’t recolour the colon','colon'],
+ ['color:#A98BFF;filter:drop-shadow(0 0 10px #A98BFF)','Don’t bring back the glow','glow'],
+ ['','Don’t set it in a font','font'],
+ ['','Don’t put it on busy photos','busy'],
+ ['','Don’t use the retired yellow','yel']];
+$('#mis').innerHTML = MIS.map(([st,t,x])=>{ let inner = logo('lockup',`style="${st}"`), bg='';
+ if(x==='colon') inner = inner.replace(/<rect /g,'<rect fill="#8B6CF6" ');
+ if(x==='glow') bg='background:#0A0A0B';
+ if(x==='font') inner = '<span style="font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-.02em">CO:PROD</span>';
+ if(x==='busy') { bg='background:url(assets/cnc.webp) center/cover;color:#F7F7F5'; }
+ if(x==='yel') bg='background:#EDC646';
+ return `<figure><div class="tile" style="${bg}">${inner}</div><figcaption class="x">${t}</figcaption></figure>`; }).join('');
+
+// joint anatomy drawing
+$('#jtDraw').innerHTML = `<svg viewBox="0 0 300 300" style="width:min(100%,360px)" aria-label="Joint anatomy"><rect x="120" y="60" width="60" height="60" rx="13.2" fill="${VI}"/><rect x="120" y="180" width="60" height="60" rx="13.2" fill="${VI}"/>
+<g stroke="#17181A" stroke-width="1" fill="none"><path d="M200 60v60M196 60h8M196 120h8"/><path d="M200 120v60M196 180h8" stroke-dasharray="3 3"/><path d="M200 180v60M196 240h8"/><path d="M120 266h60M120 262v8M180 262v8"/></g>
+<g font-family="Geist Mono" font-size="13" fill="#17181A"><text x="210" y="94">c</text><text x="210" y="154">2c</text><text x="210" y="214">c</text><text x="150" y="288" text-anchor="middle">c</text><text x="112" y="134" text-anchor="end">r = 22%</text></g></svg>`;
+
+// build a robot
+const MODS = {cosense:'co:sense',coact:'co:act',copower:'co:power',cobattery:'co:battery'};
+let uid = 0; let bus = ['cosense','coact'].map(k=>({k,id:++uid}));
+$('#rack').innerHTML = Object.entries(MODS).map(([k,n])=>`<button data-m="${k}"><img src="assets/${k}.webp" alt="">Add ${n}</button>`).join('');
+const chain = $('#chain');
+// FLIP: every module that stays on the bus glides from where it was; a new one travels from the rack
+const drawBus = (o={}) => {
+ const before = {}; chain.querySelectorAll('.md').forEach(m => before[m.dataset.id] = m.getBoundingClientRect());
+ chain.innerHTML = bus.length ? bus.map((m,i)=>`${i?`<span class="jt${o.add&&i===bus.length-1?' pop':''}"></span>`:''}<button class="md" data-id="${m.id}" aria-label="Take ${MODS[m.k]} off the bus"><img src="assets/${m.k}.webp" alt=""><span class="m">${MODS[m.k]}</span></button>`).join('') : '<span class="cap" style="color:#55585d">The bus is empty. Add a module.</span>';
+ chain.querySelectorAll('.md').forEach(m => { const b = before[m.dataset.id], a = m.getBoundingClientRect();
+  if (b) { const dx=b.left-a.left, dy=b.top-a.top; if (dx||dy) anim(m, [{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}], {duration:420}); }
+  else if (o.from) { const s = o.from.getBoundingClientRect(); const im = m.querySelector('img'), ia = im.getBoundingClientRect(); anim(im, [{transform:`translate(${s.left-ia.left}px,${s.top-ia.top}px) scale(${s.width/ia.width})`, opacity:.6},{transform:'none', opacity:1}], {duration:560}); anim(m.querySelector('span'), [{opacity:0},{opacity:0, offset:.6},{opacity:1}], {duration:600}); }
+  m.onclick = () => { const id=+m.dataset.id; const out = anim(m, [{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}], {duration:180, fill:'forwards'}); const go = () => { bus = bus.filter(x=>x.id!==id); drawBus(); }; out ? out.finished.then(go) : go(); };
+ });
+ chain.querySelectorAll('.jt:not(.pop)').forEach(j => { if (!o.add) return; });
+ const acts = bus.filter(m=>m.k==='coact').length;
+ $('#spec').textContent = bus.length ? `${bus.map(m=>MODS[m.k]).join(' : ')}   ·   ${bus.length} device${bus.length>1?'s':''}, one bus, one clock${acts?` · ${acts} actuator${acts>1?'s':''}`:''}` : 'co:system · 0 devices';
+};
+$$('#rack button').forEach(b => b.onclick = () => { if (bus.length>=6) { toast('Six modules is enough for this demo'); return; } bus.push({k:b.dataset.m,id:++uid}); drawBus({add:true, from:b.querySelector('img')}); });
+$('#reset').onclick = () => { const els = [...chain.children]; if (!els.length || !bus.length) return; const a = els.map((e,i)=>anim(e, [{opacity:1,transform:'none'},{opacity:0,transform:'translateY(8px)'}], {duration:200, delay:i*25, fill:'forwards'})); const done = () => { bus = []; drawBus(); }; a[0] ? Promise.all(a.map(x=>x.finished)).then(done) : done(); };
+drawBus();
+
+// palette + contrast
+const PAL = [['#D7D9DB','Aluminium','Ground for pages, posters and renders','#17181A'],['#F7F7F5','White','Surfaces, cards, body pages','#17181A'],['#17181A','Graphite','Type, hardware, dark posters','#F7F7F5'],['#8B6CF6','Anodised violet','Joints and anodised parts only','#F7F7F5']];
+const rgbOf = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+$('#pal').innerHTML = PAL.map(([h,n,u,f])=>`<button style="background:${h};color:${f}" data-hex="${h}"><b>${n}</b><span class="m"><span class="hx">${h}</span><br>RGB ${rgbOf(h).join(' ')}<br>${u}</span></button>`).join('');
+$$('#pal button').forEach(b => b.onclick = () => copy(b.dataset.hex, b.querySelector('.hx'), 'Copied'));
+const lum = h => { const [r,g,b] = rgbOf(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}); return .2126*r+.7152*g+.0722*b; };
+const ratio = (a,b) => { const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+const PAIRS = [['#17181A','#D7D9DB','Graphite on aluminium','All text'],['#17181A','#F7F7F5','Graphite on white','All text'],['#F7F7F5','#17181A','White on graphite','All text'],['#5F6267','#D7D9DB','Grey on aluminium','Second tone, 24 px and up'],['#F7F7F5','#8B6CF6','White on violet','Logo and 24 px and up only'],['#8B6CF6','#D7D9DB','Violet on aluminium','Joints only, never text']];
+$('#ctb').innerHTML = PAIRS.map(([f,b,n,u])=>{ const r=ratio(f,b); return `<tr><td><span class="chip" style="background:${b};color:${f}">Aa</span></td><td>${n}</td><td>${u}</td><td class="n">${r.toFixed(1)} : 1</td></tr>`; }).join('');
+
+// two-tone tester
+const tt = () => { const v = $('#ttIn').value.trim() || 'Robots, snapped together.'; const m = v.match(/^(.*?[.,])(\s.*)$/); const esc = s => s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); $('#ttOut').innerHTML = m ? `<div>${esc(m[1])}<span>${esc(m[2])}</span></div>` : `<div>${esc(v)}</div>`; };
+$('#ttIn').oninput = tt; tt();
+
+// motion
+const play = () => { const p=$('#player'); p.classList.remove('run'); void p.offsetWidth; p.classList.add('run'); };
+$('#replay').onclick = play;
+// the snap plays when the player comes into view, not before
+const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.played) { e.target.dataset.played = 1; play(); } }), {threshold:.6}); pio.observe($('#player'));
+// sections ease up into place the first time they are seen
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold:.12});
+$$('.sec').forEach(s => [...s.children].forEach((c,i) => { c.classList.add('rv'); c.style.transitionDelay = (i*70)+'ms'; rio.observe(c); }));
+
+// navigation
+const CH = $$('.ch');
+const nav = $('#nav');
+nav.innerHTML = '<span class="ind" aria-hidden="true"></span>' + CH.map((s,i)=>{ const subs = [...s.querySelectorAll('.sec[id]')].filter(x=>x.querySelector('.hd h2')); return `<li data-c="${s.id}"><a href="#${s.id}"><span class="th" style="background:${s.dataset.th}${s.dataset.th.startsWith('url')?' center/cover':''}"></span>${s.dataset.title}</a><div class="sub"><div>${subs.map(x=>`<a href="#${s.id}" data-sec="${x.id}">${x.querySelector('h2').textContent}</a>`).join('')}</div></div></li>`; }).join('');
+const ind = nav.querySelector('.ind');
+// the indicator travels to the target; in the column layout its end position is known up front, so it never chases collapsing lists
+const placeInd = (instant) => { const lis = $$('#nav li').filter(l=>l.style.display!=='none'); const li = lis.find(l=>l.classList.contains('on')); if (!li) { ind.style.opacity=0; return; } ind.style.opacity=1; const a = li.querySelector('a'); if (instant) ind.style.transition='none';
+ if (getComputedStyle(nav).flexDirection==='row') { const nr = nav.getBoundingClientRect(), ar = a.getBoundingClientRect(); ind.style.width = ar.width+'px'; ind.style.height = ar.height+'px'; ind.style.transform = `translateX(${ar.left-nr.left}px)`; }
+ else { const k = lis.indexOf(li); const h = a.offsetHeight || 40; ind.style.width = '100%'; ind.style.height = h+'px'; ind.style.transform = `translateY(${k*(h+2)}px)`; }
+ if (instant) { void ind.offsetWidth; ind.style.transition=''; } };
+let cur = -1;
+const show = (id, sec) => { const i = Math.max(0, CH.findIndex(s=>s.id===id)); const prev = cur; cur = i;
+ if (prev !== i) {
+  const dir = prev < 0 ? 0 : (i > prev ? 1 : -1);
+  CH.forEach((s,j)=>s.classList.toggle('on', j===i));
+  $$('#nav li').forEach((l,j)=>{ l.classList.toggle('on', j===i); const a=l.querySelector('a'); j===i ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'); });
+  if (!sec) window.scrollTo({top:0, behavior:'instant'});
+  anim(CH[i], [{opacity:0, transform:`translateX(${dir*28}px)`},{opacity:1, transform:'none'}], {duration:440});
+  const t = $('#cbT'), th = CH[i].dataset.th;
+  if (prev < 0) t.textContent = CH[i].dataset.title; else morph(t, CH[i].dataset.title);
+  $('#cbTh').style.background = th + (th.startsWith('url')?' center/cover':'');
+  placeInd(prev < 0); requestAnimationFrame(segAll);
+  if (innerWidth<=900) $$('#nav li')[i].scrollIntoView({block:'nearest',inline:'nearest', behavior: RM?'auto':'smooth'});
+ }
+ if (sec) { const el=document.getElementById(sec); if (el) el.scrollIntoView({behavior: RM?'auto':'smooth'}); } };
+addEventListener('resize', () => { placeInd(true); segAll(); });
+nav.addEventListener('click', e => { const a = e.target.closest('a[data-sec]'); if (!a) return; e.preventDefault(); const id=a.getAttribute('href').slice(1); if (location.hash!=='#'+id) history.replaceState(null,'','#'+id); show(id, a.dataset.sec); });
+const route = () => show((location.hash||'#intro').slice(1));
+addEventListener('hashchange', route); route();
+const go = d => { const n = (cur + d + CH.length) % CH.length; location.hash = CH[n].id; };
+$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key==='ArrowRight') go(1); if (e.key==='ArrowLeft') go(-1); });
+
+// search
+$('#q').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); $$('#nav li').forEach(li => { const hit = !q || li.textContent.toLowerCase().includes(q) || document.getElementById(li.dataset.c).textContent.toLowerCase().includes(q); li.style.display = hit ? '' : 'none'; }); placeInd(); });
+$('#q').addEventListener('keydown', e => { if (e.key!=='Enter') return; const li = $$('#nav li').find(l=>l.style.display!=='none'); if (li) location.hash = li.dataset.c; });
+}
+</script>
+</body>
+</html>
